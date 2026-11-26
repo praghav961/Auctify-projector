@@ -4,10 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Auction TV Dashboard</title>
+
+  <link rel="preconnect" href="https://cdn.tailwindcss.com">
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
+  <link rel="preconnect" href="https://res.cloudinary.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap">
+
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap');
-
     :root {
       /* Modern Dark Palette */
       --bg: #09090b; 
@@ -53,7 +60,7 @@
     /* Text Gradients */
     .text-gradient-gold {
       background: linear-gradient(to right, var(--accent-gold), #D97706);
-      -webkit-background-clip: text;
+      -background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
@@ -67,10 +74,11 @@
 
     /* Overlay Animations */
     .result-overlay {
-      transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.4s;
+      transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.35s;
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
+      will-change: opacity;
     }
 
     .result-overlay.show {
@@ -83,7 +91,8 @@
     .overlay-card-pop {
       transform: scale(0.5) translateY(100px);
       opacity: 0;
-      transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease-out;
+      transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.35s ease-out;
+      will-change: transform, opacity;
     }
     .result-overlay.show .overlay-card-pop {
       transform: scale(1) translateY(0);
@@ -94,7 +103,8 @@
     .overlay-card-unsold {
       transform: scale(1.8) rotate(10deg);
       opacity: 0;
-      transition: transform 0.45s cubic-bezier(0.18, 0.89, 0.32, 1.28), opacity 0.3s ease-out;
+      transition: transform 0.4s cubic-bezier(0.18, 0.89, 0.32, 1.28), opacity 0.25s ease-out;
+      will-change: transform, opacity;
     }
     .result-overlay.show .overlay-card-unsold {
       transform: scale(1) rotate(0deg);
@@ -102,12 +112,13 @@
     }
 
     /* Confetti Animation */
-    .confetti-wrap { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+    .confetti-wrap { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; contain: layout style paint; }
     .confetti-wrap span {
       position: absolute; left: 50%; top: 50%;
       width: 14px; height: 28px; border-radius: 4px;
       opacity: 0;
       transform: translate(-50%, -50%) rotate(var(--rot));
+      will-change: transform, opacity;
       animation: confettiWrap 3.5s cubic-bezier(0.25, 1, 0.5, 1) var(--delay) forwards;
     }
     @keyframes confettiWrap {
@@ -121,6 +132,8 @@
     .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
     .custom-scrollbar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
     .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: var(--text-faint); }
+
+    #teamsListContainer { contain: layout style; }
 
     /* ============ Premium Cinematic Entrance ============ */
     @keyframes splashElegantIn {
@@ -172,7 +185,7 @@
     <!-- Footer pushed further down to keep the center clean -->
     <div class="absolute bottom-12 flex flex-col items-center opacity-50 hover:opacity-100 transition-opacity duration-500">
       <p class="text-[var(--text-faint)] text-[9px] font-bold uppercase tracking-[0.2em] mb-1.5">Developed by</p>
-      <p class="text-[var(--text-muted)] text-xs font-semibold tracking-[0.1em]">Raghav Patel</p>
+      <p class="text-[var(--text-muted)] text-xs font-semibold tracking-[0.1em]">Raghav Mahendra Patel</p>
     </div>
   </div>
 
@@ -227,7 +240,7 @@
         <div class="flex items-center gap-6 min-w-0">
           <!-- Top-Left Corner Provision for Tournament Logo -->
           <div id="headerTournamentLogoWrap" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-[var(--bg)] border border-[var(--border-light)] p-1.5 flex items-center justify-center shrink-0 shadow-[0_0_25px_rgba(251,191,36,0.12)] overflow-hidden">
-            <img id="headerTournamentLogo" src="" alt="Tournament Logo" class="w-full h-full object-contain rounded-xl hidden" />
+            <img id="headerTournamentLogo" src="" alt="Tournament Logo" class="w-full h-full object-contain rounded-xl hidden" decoding="async" />
             <div id="headerTournamentLogoFallback" class="w-full h-full rounded-xl bg-[var(--surface)] flex items-center justify-center text-2xl sm:text-3xl font-black text-[var(--accent-gold)]">
               🏏
             </div>
@@ -296,6 +309,8 @@
             <img id="playerPhoto" 
                  src="https://placehold.co/800x800/18181b/a1a1aa?text=Awaiting+Player" 
                  alt="Player" 
+                 decoding="async"
+                 fetchpriority="high"
                  class="w-full h-full rounded-full object-cover border-8 border-[var(--surface)] bg-[var(--surface)]">
           </div>
         </section>
@@ -317,6 +332,14 @@
           </h2>
 
           <div class="flex flex-wrap gap-4 mt-2">
+            <div id="playerRoleWrap" class="hidden items-center gap-3 px-6 py-3 rounded-2xl glass-panel border-[rgba(251,191,36,0.25)]">
+              <span class="text-[var(--text-muted)] font-bold uppercase text-sm">Role</span>
+              <span id="playerRole" class="text-xl font-black text-[var(--accent-gold)]"></span>
+            </div>
+            <div id="playerAgeWrap" class="hidden items-center gap-3 px-6 py-3 rounded-2xl glass-panel">
+              <span class="text-[var(--text-muted)] font-bold uppercase text-sm">Age</span>
+              <span id="playerAge" class="text-xl font-black text-[var(--text-main)]"></span>
+            </div>
             <div class="flex items-center gap-3 px-6 py-3 rounded-2xl glass-panel">
               <span class="text-[var(--text-muted)] font-bold uppercase text-sm">City</span>
               <span id="playerCity" class="text-xl font-black text-[var(--text-main)]">N/A</span>
@@ -357,7 +380,7 @@
         <button id="closeTeamsBtn" class="text-[var(--text-muted)] hover:text-[var(--accent-red)] text-5xl leading-none font-light transition-colors cursor-pointer">&times;</button>
       </div>
       
-      <!-- List Area (5 columns to match reference image) -->
+      <!-- List Area -->
       <div id="teamsListContainer" class="flex-1 overflow-y-auto grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-x-6 gap-y-12 pr-2 pb-4 custom-scrollbar">
         <!-- Dynamically Populated -->
       </div>
@@ -433,16 +456,74 @@
     let soldHideTimer = null;
     let soldConfettiTimer = null;
     let unsoldHideTimer = null;
+    let rafId = null;
+    let needsTeamsModalRender = false;
 
     const state = {
       settings: null,
       teams: [],
       players: [],
+      playerMap: new Map(),
       prevStatusMap: new Map(),
-      isFirstPlayersLoad: true
+      preloadedUrls: new Set(),
+      isFirstPlayersLoad: true,
+      lastRenderedPlayerKey: ""
     };
 
     const $ = id => document.getElementById(id);
+
+    // Cached DOM references for minimal DOM lookup overhead
+    const el = {
+      splashScreen: $("splashScreen"),
+      streamKeyView: $("streamKeyView"),
+      streamKeyInput: $("streamKeyInput"),
+      streamKeyError: $("streamKeyError"),
+      streamKeySubmitBtn: $("streamKeySubmitBtn"),
+      appView: $("appView"),
+      headerTournamentLogo: $("headerTournamentLogo"),
+      headerTournamentLogoFallback: $("headerTournamentLogoFallback"),
+      headerTournament: $("headerTournament"),
+      teamsOverviewBtn: $("teamsOverviewBtn"),
+      liveBadge: $("liveBadge"),
+      sTeams: $("sTeams"),
+      sPlayers: $("sPlayers"),
+      sPurse: $("sPurse"),
+      sRound: $("sRound"),
+      sSold: $("sSold"),
+      sUnsold: $("sUnsold"),
+      sPending: $("sPending"),
+      photoGlowBg: $("photoGlowBg"),
+      photoFrame: $("photoFrame"),
+      playerPhoto: $("playerPhoto"),
+      playerStatus: $("playerStatus"),
+      playerBasePriceWrap: $("playerBasePriceWrap"),
+      playerBasePrice: $("playerBasePrice"),
+      playerName: $("playerName"),
+      playerRoleWrap: $("playerRoleWrap"),
+      playerRole: $("playerRole"),
+      playerAgeWrap: $("playerAgeWrap"),
+      playerAge: $("playerAge"),
+      playerCity: $("playerCity"),
+      playerBatting: $("playerBatting"),
+      playerBowling: $("playerBowling"),
+      playerRoundWrap: $("playerRoundWrap"),
+      playerRound: $("playerRound"),
+      feedText: $("feedText"),
+      teamsModal: $("teamsModal"),
+      closeTeamsBtn: $("closeTeamsBtn"),
+      teamsListContainer: $("teamsListContainer"),
+      soldOverlay: $("soldOverlay"),
+      soldGlow: $("soldGlow"),
+      soldBadge: $("soldBadge"),
+      soldDivider: $("soldDivider"),
+      oName: $("oName"),
+      oCity: $("oCity"),
+      oTeam: $("oTeam"),
+      oPrice: $("oPrice"),
+      unsoldOverlay: $("unsoldOverlay"),
+      uName: $("uName"),
+      uCity: $("uCity")
+    };
 
     // Formatting & Safety Helpers
     function escapeHtml(str) {
@@ -453,10 +534,56 @@
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#39;");
     }
+    function setText(node, val) {
+      const str = String(val);
+      if (node.textContent !== str) node.textContent = str;
+    }
     function money(v) { return Number(v || 0).toLocaleString("en-IN") + " PTS"; }
     function rupees(v) { return "₹ " + Number(v || 0).toLocaleString("en-IN"); }
     function formatPrice(v, isCaptain) { return isCaptain ? rupees(v) : money(v); }
     function placeholder(text = "?") { return `https://placehold.co/800x800/18181b/a1a1aa?text=${encodeURIComponent(text || "?")}`; }
+
+    function buildPlayerMetaText(player) {
+      const parts = [];
+      const role = String(player.role || "").trim();
+      const city = String(player.city || "").trim();
+      if (role) parts.push(role);
+      if (city) parts.push(`📍 ${city}`);
+      return parts.join("  •  ");
+    }
+
+    function preloadUpcomingPhotos() {
+      const pending = state.players
+        .filter(p => (!p.status || p.status === "Pending") && p.imageUrl)
+        .sort((a, b) => Number(a.auctionOrder || 0) - Number(b.auctionOrder || 0));
+
+      for (let i = 0; i < Math.min(5, pending.length); i++) {
+        const url = pending[i].imageUrl;
+        if (!state.preloadedUrls.has(url)) {
+          state.preloadedUrls.add(url);
+          const img = new Image();
+          img.decoding = "async";
+          img.src = url;
+        }
+      }
+    }
+
+    function scheduleRender(refreshModal = false) {
+      if (refreshModal && el.teamsModal.classList.contains("show")) {
+        needsTeamsModalRender = true;
+      }
+      if (rafId !== null) return;
+      rafId = requestAnimationFrame(() => {
+        rafId = null;
+        render();
+        if (needsTeamsModalRender) {
+          needsTeamsModalRender = false;
+          if (el.teamsModal.classList.contains("show")) {
+            renderTeamsOverview();
+          }
+        }
+      });
+    }
 
     function setUrlKey(key) {
       try {
@@ -475,13 +602,12 @@
     }
 
     function showStreamKeyError(msg) {
-      const errEl = $("streamKeyError");
       if (!msg) {
-        errEl.textContent = "";
-        errEl.classList.add("hidden");
+        el.streamKeyError.textContent = "";
+        el.streamKeyError.classList.add("hidden");
       } else {
-        errEl.textContent = msg;
-        errEl.classList.remove("hidden");
+        el.streamKeyError.textContent = msg;
+        el.streamKeyError.classList.remove("hidden");
       }
     }
 
@@ -490,7 +616,6 @@
     // ============================================
     async function connectWithStreamKey(rawKey) {
       const key = String(rawKey || "").trim();
-      const submitBtn = $("streamKeySubmitBtn");
 
       if (!key) {
         showStreamKeyError("Please enter a valid Stream Key.");
@@ -498,18 +623,16 @@
       }
 
       showStreamKeyError("");
-      submitBtn.disabled = true;
-      submitBtn.textContent = "Connecting...";
+      el.streamKeySubmitBtn.disabled = true;
+      el.streamKeySubmitBtn.textContent = "Connecting...";
 
       try {
-        // 1. Exact Firestore match on streamKey
         let matchedDoc = null;
         const exactSnap = await getDocs(query(auctionsCol, where("streamKey", "==", key)));
 
         if (!exactSnap.empty) {
           matchedDoc = exactSnap.docs[0];
         } else {
-          // 2. Fallback trimmed / case-insensitive match for live operator resilience
           const allSnap = await getDocs(auctionsCol);
           const lowerKey = key.toLowerCase();
           matchedDoc = allSnap.docs.find(d => {
@@ -530,29 +653,30 @@
         console.error("Stream Key lookup failed:", err);
         showStreamKeyError("Unable to connect to database. Please check your connection and try again.");
       } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = "Start Projection →";
+        el.streamKeySubmitBtn.disabled = false;
+        el.streamKeySubmitBtn.textContent = "Start Projection →";
       }
     }
 
     window.handleStreamKeySubmit = (event) => {
       event.preventDefault();
-      connectWithStreamKey($("streamKeyInput").value);
+      connectWithStreamKey(el.streamKeyInput.value);
     };
 
     function cleanupListeners() {
       if (unsubSettings) { unsubSettings(); unsubSettings = null; }
       if (unsubTeams) { unsubTeams(); unsubTeams = null; }
       if (unsubPlayers) { unsubPlayers(); unsubPlayers = null; }
+      if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
     }
 
     function clearOverlayTimers() {
       if (soldHideTimer) { clearTimeout(soldHideTimer); soldHideTimer = null; }
       if (soldConfettiTimer) { clearTimeout(soldConfettiTimer); soldConfettiTimer = null; }
       if (unsoldHideTimer) { clearTimeout(unsoldHideTimer); unsoldHideTimer = null; }
-      $("soldOverlay").classList.remove("show");
-      $("unsoldOverlay").classList.remove("show");
-      $("teamsModal").classList.remove("show");
+      el.soldOverlay.classList.remove("show");
+      el.unsoldOverlay.classList.remove("show");
+      el.teamsModal.classList.remove("show");
     }
 
     function joinAuction(id) {
@@ -562,20 +686,22 @@
       state.settings = null;
       state.teams = [];
       state.players = [];
+      state.playerMap.clear();
       state.prevStatusMap.clear();
+      state.preloadedUrls.clear();
       state.isFirstPlayersLoad = true;
+      state.lastRenderedPlayerKey = "";
 
-      $("feedText").textContent = "Waiting for auction events to begin...";
+      el.feedText.textContent = "Waiting for auction events to begin...";
 
-      const logoImg = $("headerTournamentLogo");
-      logoImg.dataset.loadedSrc = "";
-      logoImg.removeAttribute("src");
-      logoImg.classList.add("hidden");
-      $("headerTournamentLogoFallback").classList.remove("hidden");
-      $("headerTournamentLogoFallback").textContent = "🏏";
+      el.headerTournamentLogo.dataset.loadedSrc = "";
+      el.headerTournamentLogo.removeAttribute("src");
+      el.headerTournamentLogo.classList.add("hidden");
+      el.headerTournamentLogoFallback.classList.remove("hidden");
+      el.headerTournamentLogoFallback.textContent = "🏏";
 
-      $("streamKeyView").style.display = "none";
-      $("appView").style.display = "flex";
+      el.streamKeyView.style.display = "none";
+      el.appView.style.display = "flex";
 
       currentAuctionId = id;
       SETTINGS_REF = doc(db, "auctions", id);
@@ -588,43 +714,59 @@
     // ============================================
     // TEAMS OVERVIEW MODAL LOGIC
     // ============================================
-    $("teamsOverviewBtn").addEventListener("click", () => {
+    el.teamsOverviewBtn.addEventListener("click", () => {
       renderTeamsOverview();
-      $("teamsModal").classList.add("show");
+      el.teamsModal.classList.add("show");
     });
 
-    $("closeTeamsBtn").addEventListener("click", () => {
-      $("teamsModal").classList.remove("show");
+    el.closeTeamsBtn.addEventListener("click", () => {
+      el.teamsModal.classList.remove("show");
     });
 
-    $("teamsModal").addEventListener("click", (e) => {
-      if (e.target === $("teamsModal")) {
-        $("teamsModal").classList.remove("show");
+    el.teamsModal.addEventListener("click", (e) => {
+      if (e.target === el.teamsModal) {
+        el.teamsModal.classList.remove("show");
       }
     });
 
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && $("teamsModal").classList.contains("show")) {
-        $("teamsModal").classList.remove("show");
+      if (e.key === "Escape" && el.teamsModal.classList.contains("show")) {
+        el.teamsModal.classList.remove("show");
       }
     });
 
     function renderTeamsOverview() {
-      const container = $("teamsListContainer");
       if (!state.teams || state.teams.length === 0) {
-        container.innerHTML = `<div class="col-span-full text-center text-[var(--text-faint)] font-bold py-10 text-xl">No teams found.</div>`;
+        el.teamsListContainer.innerHTML = `<div class="col-span-full text-center text-[var(--text-faint)] font-bold py-10 text-xl">No teams found.</div>`;
         return;
       }
 
       const sortedTeams = [...state.teams].sort((a, b) => (a.name || "").localeCompare(b.name || ""));
-      
-      container.innerHTML = sortedTeams.map(team => {
-        const boughtPlayers = state.players.filter(p => {
-          if (p.status !== "Sold") return false;
-          if (p.soldToTeamId) return p.soldToTeamId === team.id;
-          return Boolean(team.name) && p.soldToTeamName === team.name;
-        });
-        
+      const soldByTeamId = new Map();
+      const soldByTeamName = new Map();
+
+      for (const p of state.players) {
+        if (p.status !== "Sold") continue;
+        if (p.soldToTeamId) {
+          let list = soldByTeamId.get(p.soldToTeamId);
+          if (!list) { list = []; soldByTeamId.set(p.soldToTeamId, list); }
+          list.push(p);
+        } else if (p.soldToTeamName) {
+          let list = soldByTeamName.get(p.soldToTeamName);
+          if (!list) { list = []; soldByTeamName.set(p.soldToTeamName, list); }
+          list.push(p);
+        }
+      }
+
+      const playersPerTeam = Number(state.settings?.playersPerTeam || 0);
+      const basePrice = Number(state.settings?.basePrice || 0);
+
+      el.teamsListContainer.innerHTML = sortedTeams.map(team => {
+        const boughtPlayers = [
+          ...(soldByTeamId.get(team.id) || []),
+          ...(team.name ? (soldByTeamName.get(team.name) || []) : [])
+        ];
+
         // 1. Captains Top, 2. Specials, 3. Price Descending
         boughtPlayers.sort((a, b) => {
           if (a.isCaptain && !b.isCaptain) return -1;
@@ -633,21 +775,28 @@
           const bIsSpecial = b.isIconPlayer || b.isChitPlayer;
           if (aIsSpecial && !bIsSpecial) return -1;
           if (!aIsSpecial && bIsSpecial) return 1;
-          return (Number(b.soldPrice) || 0) - (Number(a.soldPrice) || 0); 
+          return (Number(b.soldPrice) || 0) - (Number(a.soldPrice) || 0);
         });
 
-        const ptsSpent = boughtPlayers.filter(p => !p.isCaptain).reduce((sum, p) => sum + (Number(p.soldPrice) || 0), 0);
+        let ptsSpent = 0;
+        for (const p of boughtPlayers) {
+          if (!p.isCaptain) ptsSpent += (Number(p.soldPrice) || 0);
+        }
+
         const topUpAmount = Number(team.topUp || 0);
         const initialPurse = (team.purse !== undefined && team.purse !== null && team.purse !== "")
           ? Number(team.purse)
           : Number(state.settings?.teamPurse || 0);
-        const remainingPurse = initialPurse + topUpAmount - ptsSpent;
+        const remainingPurse = Math.max(0, initialPurse + topUpAmount - ptsSpent);
+        const slotsLeft = Math.max(0, playersPerTeam - boughtPlayers.length);
+        const reserveAmount = Math.max(0, slotsLeft - 1) * basePrice;
+        const maxBid = slotsLeft > 0 ? Math.max(0, remainingPurse - reserveAmount) : 0;
 
         const safeTeamName = escapeHtml(team.name || "Unnamed Team");
         const teamFallback = placeholder(team.name?.[0] || "T");
         const teamLogoSrc = escapeHtml(team.logoUrl || teamFallback);
-        
-        const playersHtml = boughtPlayers.length > 0 
+
+        const playersHtml = boughtPlayers.length > 0
           ? boughtPlayers.map((p, i) => {
               const safePlayerName = escapeHtml(p.name || "Player");
               const safePlayerCity = escapeHtml(String(p.city || "").trim());
@@ -672,14 +821,21 @@
           <div class="flex flex-col items-center gap-3">
             <!-- Team Logo -->
             <div class="w-24 h-24 rounded-full bg-[var(--bg)] border-2 border-[var(--border)] p-2 flex items-center justify-center overflow-hidden shrink-0 shadow-lg">
-              <img src="${teamLogoSrc}" alt="${safeTeamName}" class="w-full h-full object-contain" onerror="this.onerror=null;this.src='${teamFallback}'">
+              <img src="${teamLogoSrc}" alt="${safeTeamName}" loading="lazy" decoding="async" class="w-full h-full object-contain" onerror="this.onerror=null;this.src='${teamFallback}'">
             </div>
             
-            <!-- Team Info & Purse -->
+            <!-- Team Info, Purse & Max Bid -->
             <div class="text-center w-full px-2">
-              <h3 class="text-lg font-black text-[var(--text-main)] uppercase tracking-wider truncate mb-1" title="${safeTeamName}">${safeTeamName}</h3>
-              <div class="inline-block bg-[var(--surface-hover)] border border-[var(--border)] rounded-lg px-3 py-1">
-                <span class="text-[var(--accent-gold)] font-black text-xl drop-shadow-sm">${Number(remainingPurse || 0).toLocaleString("en-IN")} <span class="text-xs text-[var(--text-muted)]">PTS LEFT</span></span>
+              <h3 class="text-lg font-black text-[var(--text-main)] uppercase tracking-wider truncate mb-2" title="${safeTeamName}">${safeTeamName}</h3>
+              <div class="grid grid-cols-2 gap-2 w-full">
+                <div class="bg-[var(--surface-hover)] border border-[var(--border)] rounded-lg px-2 py-1.5 flex flex-col items-center justify-center">
+                  <span class="text-[var(--accent-green)] font-black text-base leading-tight drop-shadow-sm">${Number(remainingPurse || 0).toLocaleString("en-IN")}</span>
+                  <span class="text-[10px] font-bold text-[var(--text-muted)] uppercase tracking-wider mt-0.5">PTS LEFT</span>
+                </div>
+                <div class="bg-[var(--surface-hover)] border border-[var(--border)] rounded-lg px-2 py-1.5 flex flex-col items-center justify-center">
+                  <span class="text-[var(--accent-gold)] font-black text-base leading-tight drop-shadow-sm">${Number(maxBid || 0).toLocaleString("en-IN")}</span>
+                  <span class="text-[10px] font-bold text-[var(--text-muted)] uppercase tracking-wider mt-0.5">MAX BID</span>
+                </div>
               </div>
             </div>
             
@@ -698,12 +854,12 @@
     // APPLICATION RENDERING
     // ============================================
     function updateTournamentLogo(settings) {
-      const logoImg = $("headerTournamentLogo");
-      const logoFallback = $("headerTournamentLogoFallback");
+      const logoImg = el.headerTournamentLogo;
+      const logoFallback = el.headerTournamentLogoFallback;
       const logoUrl = String(settings.tournamentLogoUrl || settings.logoUrl || settings.tournamentLogo || "").trim();
       const initialChar = settings.tournamentName ? settings.tournamentName.trim().charAt(0).toUpperCase() : "🏏";
 
-      logoFallback.textContent = initialChar || "🏏";
+      setText(logoFallback, initialChar || "🏏");
 
       if (logoUrl) {
         if (logoImg.dataset.loadedSrc !== logoUrl) {
@@ -722,7 +878,7 @@
             logoFallback.classList.add("hidden");
           }
         }
-      } else {
+      } else if (logoImg.dataset.loadedSrc) {
         logoImg.dataset.loadedSrc = "";
         logoImg.removeAttribute("src");
         logoImg.classList.add("hidden");
@@ -731,7 +887,7 @@
     }
 
     function updatePlayerPhoto(src, fallbackLabel) {
-      const photoEl = $("playerPhoto");
+      const photoEl = el.playerPhoto;
       const fallbackUrl = placeholder(fallbackLabel || "?");
       const targetSrc = src || fallbackUrl;
 
@@ -748,53 +904,69 @@
     function render() {
       const s = state.settings || {};
       const liveId = s.livePlayerId || "";
-      const player = state.players.find(p => p.id === liveId);
+      const player = liveId ? state.playerMap.get(liveId) : null;
 
-      document.title = `${s.tournamentName || 'Tournament'} - TV Dashboard`;
-      $("headerTournament").textContent = (s.tournamentName || "Live Auction Database") + (s.spplMode ? " 👑" : "");
-      $("sTeams").textContent = s.numTeams || state.teams.length || 0;
-      $("sPlayers").textContent = s.numPlayers || state.players.length || 0;
-      $("sPurse").textContent = money(s.teamPurse);
-      $("sRound").textContent = s.currentRound || 1;
-      $("sSold").textContent = state.players.filter(p => p.status === "Sold").length;
-      $("sUnsold").textContent = state.players.filter(p => p.status === "Unsold").length;
-      $("sPending").textContent = state.players.filter(p => !p.status || p.status === "Pending").length;
+      let soldCount = 0, unsoldCount = 0, pendingCount = 0;
+      for (const p of state.players) {
+        if (p.status === "Sold") soldCount++;
+        else if (p.status === "Unsold") unsoldCount++;
+        else pendingCount++;
+      }
+
+      const nextTitle = `${s.tournamentName || 'Tournament'} - TV Dashboard`;
+      if (document.title !== nextTitle) document.title = nextTitle;
+
+      setText(el.headerTournament, (s.tournamentName || "Live Auction Database") + (s.spplMode ? " 👑" : ""));
+      setText(el.sTeams, s.numTeams || state.teams.length || 0);
+      setText(el.sPlayers, s.numPlayers || state.players.length || 0);
+      setText(el.sPurse, money(s.teamPurse));
+      setText(el.sRound, s.currentRound || 1);
+      setText(el.sSold, soldCount);
+      setText(el.sUnsold, unsoldCount);
+      setText(el.sPending, pendingCount);
 
       updateTournamentLogo(s);
 
-      const badge = $("liveBadge");
       if (s.auctionEnded || s.status === "Ended") {
-        badge.textContent = "● ENDED";
-        badge.className = "px-6 py-2.5 rounded-full font-black text-xl tracking-widest text-[var(--accent-red)] bg-[rgba(248,113,113,0.15)] border border-[rgba(248,113,113,0.3)]";
+        setText(el.liveBadge, "● ENDED");
+        el.liveBadge.className = "px-6 py-2.5 rounded-full font-black text-xl tracking-widest text-[var(--accent-red)] bg-[rgba(248,113,113,0.15)] border border-[rgba(248,113,113,0.3)]";
       } else if (s.status === "Live" || s.livePlayerId) {
-        badge.textContent = "● LIVE";
-        badge.className = "px-6 py-2.5 rounded-full font-black text-xl tracking-widest text-[var(--accent-green)] bg-[var(--accent-green-glow)] border border-[rgba(52,211,153,0.3)] shadow-[0_0_15px_rgba(52,211,153,0.2)] animate-pulse";
+        setText(el.liveBadge, "● LIVE");
+        el.liveBadge.className = "px-6 py-2.5 rounded-full font-black text-xl tracking-widest text-[var(--accent-green)] bg-[var(--accent-green-glow)] border border-[rgba(52,211,153,0.3)] shadow-[0_0_15px_rgba(52,211,153,0.2)] animate-pulse";
       } else {
-        badge.textContent = "● UPCOMING";
-        badge.className = "px-6 py-2.5 rounded-full font-black text-xl tracking-widest text-[var(--accent-blue)] bg-[rgba(96,165,250,0.15)] border border-[rgba(96,165,250,0.3)]";
+        setText(el.liveBadge, "● UPCOMING");
+        el.liveBadge.className = "px-6 py-2.5 rounded-full font-black text-xl tracking-widest text-[var(--accent-blue)] bg-[rgba(96,165,250,0.15)] border border-[rgba(96,165,250,0.3)]";
       }
 
-      const photoFrame = $("photoFrame");
-      const photoGlowBg = $("photoGlowBg");
+      const playerKey = player
+        ? `${player.id}|${player.name}|${player.role || ""}|${player.age ?? ""}|${player.city || ""}|${player.batting || ""}|${player.bowling || ""}|${player.imageUrl || ""}|${player.isCaptain ? 1 : 0}|${player.isIconPlayer ? 1 : 0}|${player.isChitPlayer ? 1 : 0}|${player.basePrice || s.basePrice || ""}|${player.auctionRound || s.currentRound || 1}|${player.reauctionCount || 0}`
+        : `EMPTY|${s.currentRound || 1}`;
+
+      if (state.lastRenderedPlayerKey === playerKey) return;
+      state.lastRenderedPlayerKey = playerKey;
 
       if (!player) {
-        photoGlowBg.className = "absolute w-[600px] h-[600px] bg-[var(--accent-gold-glow)] rounded-full blur-[100px] pointer-events-none transition-colors duration-500";
-        photoFrame.className = "relative w-[55vh] h-[55vh] max-w-[600px] max-h-[600px] rounded-full p-2 bg-gradient-to-br from-[var(--accent-gold)] to-[var(--surface)] photo-glow z-10 transition-all duration-300";
+        el.photoGlowBg.className = "absolute w-[600px] h-[600px] bg-[var(--accent-gold-glow)] rounded-full blur-[100px] pointer-events-none transition-colors duration-500";
+        el.photoFrame.className = "relative w-[55vh] h-[55vh] max-w-[600px] max-h-[600px] rounded-full p-2 bg-gradient-to-br from-[var(--accent-gold)] to-[var(--surface)] photo-glow z-10 transition-all duration-300";
         
         updatePlayerPhoto("", "Awaiting Player");
-        $("playerName").innerHTML = `NO PLAYER <br> <span class="text-[var(--text-faint)]">LOADED</span>`;
-        $("playerCity").textContent = "N/A";
-        $("playerBatting").textContent = "N/A";
-        $("playerBowling").textContent = "N/A";
+        el.playerName.innerHTML = `NO PLAYER <br> <span class="text-[var(--text-faint)]">LOADED</span>`;
+        el.playerRoleWrap.classList.add("hidden");
+        el.playerRoleWrap.classList.remove("flex");
+        el.playerAgeWrap.classList.add("hidden");
+        el.playerAgeWrap.classList.remove("flex");
+        el.playerCity.textContent = "N/A";
+        el.playerBatting.textContent = "N/A";
+        el.playerBowling.textContent = "N/A";
         
-        $("playerRoundWrap").className = "flex items-center gap-3 px-6 py-3 rounded-2xl glass-panel bg-[rgba(96,165,250,0.1)] border-[rgba(96,165,250,0.3)] transition-colors duration-300";
-        $("playerRound").textContent = `Round ${s.currentRound || 1}`;
-        $("playerRound").className = "text-xl font-black text-[var(--accent-blue)]";
+        el.playerRoundWrap.className = "flex items-center gap-3 px-6 py-3 rounded-2xl glass-panel bg-[rgba(96,165,250,0.1)] border-[rgba(96,165,250,0.3)] transition-colors duration-300";
+        el.playerRound.textContent = `Round ${s.currentRound || 1}`;
+        el.playerRound.className = "text-xl font-black text-[var(--accent-blue)]";
         
-        $("playerStatus").textContent = "Waiting For Next Player";
-        $("playerStatus").className = "inline-flex px-8 py-3 rounded-full text-[var(--text-muted)] bg-[var(--surface)] border-2 border-[var(--border)] text-2xl font-black tracking-widest uppercase mb-4 transition-colors duration-300";
+        el.playerStatus.textContent = "Waiting For Next Player";
+        el.playerStatus.className = "inline-flex px-8 py-3 rounded-full text-[var(--text-muted)] bg-[var(--surface)] border-2 border-[var(--border)] text-2xl font-black tracking-widest uppercase mb-4 transition-colors duration-300";
         
-        $("playerBasePriceWrap").classList.add("hidden");
+        el.playerBasePriceWrap.classList.add("hidden");
         return;
       }
 
@@ -802,19 +974,19 @@
       const startingBid = isCaptain ? (player.basePrice || 100) : (player.basePrice || s.basePrice || 100);
 
       if (isCaptain) {
-        photoGlowBg.className = "absolute w-[600px] h-[600px] bg-[rgba(96,165,250,0.3)] rounded-full blur-[100px] pointer-events-none transition-colors duration-500";
-        photoFrame.className = "relative w-[55vh] h-[55vh] max-w-[600px] max-h-[600px] rounded-full p-2 bg-gradient-to-br from-[var(--accent-blue)] to-[var(--surface)] photo-glow-captain z-10 transition-all duration-300";
+        el.photoGlowBg.className = "absolute w-[600px] h-[600px] bg-[rgba(96,165,250,0.3)] rounded-full blur-[100px] pointer-events-none transition-colors duration-500";
+        el.photoFrame.className = "relative w-[55vh] h-[55vh] max-w-[600px] max-h-[600px] rounded-full p-2 bg-gradient-to-br from-[var(--accent-blue)] to-[var(--surface)] photo-glow-captain z-10 transition-all duration-300";
         
-        $("playerRoundWrap").className = "flex items-center gap-3 px-6 py-3 rounded-2xl glass-panel bg-[rgba(96,165,250,0.15)] border-[rgba(96,165,250,0.4)] transition-colors duration-300 shadow-[0_0_15px_rgba(96,165,250,0.2)]";
-        $("playerRound").textContent = "👑 SPPL CAPTAIN DRAFT";
-        $("playerRound").className = "text-xl font-black text-[var(--accent-blue)]";
+        el.playerRoundWrap.className = "flex items-center gap-3 px-6 py-3 rounded-2xl glass-panel bg-[rgba(96,165,250,0.15)] border-[rgba(96,165,250,0.4)] transition-colors duration-300 shadow-[0_0_15px_rgba(96,165,250,0.2)]";
+        el.playerRound.textContent = "👑 SPPL CAPTAIN DRAFT";
+        el.playerRound.className = "text-xl font-black text-[var(--accent-blue)]";
       } else {
-        photoGlowBg.className = "absolute w-[600px] h-[600px] bg-[var(--accent-gold-glow)] rounded-full blur-[100px] pointer-events-none transition-colors duration-500";
-        photoFrame.className = "relative w-[55vh] h-[55vh] max-w-[600px] max-h-[600px] rounded-full p-2 bg-gradient-to-br from-[var(--accent-gold)] to-[var(--surface)] photo-glow z-10 transition-all duration-300";
+        el.photoGlowBg.className = "absolute w-[600px] h-[600px] bg-[var(--accent-gold-glow)] rounded-full blur-[100px] pointer-events-none transition-colors duration-500";
+        el.photoFrame.className = "relative w-[55vh] h-[55vh] max-w-[600px] max-h-[600px] rounded-full p-2 bg-gradient-to-br from-[var(--accent-gold)] to-[var(--surface)] photo-glow z-10 transition-all duration-300";
 
-        $("playerRoundWrap").className = "flex items-center gap-3 px-6 py-3 rounded-2xl glass-panel transition-colors duration-300";
-        $("playerRound").textContent = `Round ${player.auctionRound || s.currentRound || 1}`;
-        $("playerRound").className = "text-xl font-black text-gray-400 uppercase";
+        el.playerRoundWrap.className = "flex items-center gap-3 px-6 py-3 rounded-2xl glass-panel transition-colors duration-300";
+        el.playerRound.textContent = `Round ${player.auctionRound || s.currentRound || 1}`;
+        el.playerRound.className = "text-xl font-black text-gray-400 uppercase";
       }
 
       updatePlayerPhoto(player.imageUrl, player.name?.[0] || "?");
@@ -823,28 +995,48 @@
       const iconMarkup = player.isIconPlayer ? '<span class="text-[var(--accent-gold)] mr-2">⭐</span>' : '';
       const chitMarkup = player.isChitPlayer ? '<span class="text-[var(--accent-gold)] mr-2">🎟️</span>' : '';
       
-      $("playerName").innerHTML = `${captainMarkup}${iconMarkup}${chitMarkup}${escapeHtml(player.name || "Player")}`;
-      
-      $("playerCity").textContent = String(player.city || "").trim() || "-";
-      $("playerBatting").textContent = player.batting || "-";
-      $("playerBowling").textContent = player.bowling || "-";
+      el.playerName.innerHTML = `${captainMarkup}${iconMarkup}${chitMarkup}${escapeHtml(player.name || "Player")}`;
 
-      $("playerBasePriceWrap").classList.remove("hidden");
-      $("playerBasePrice").textContent = `💰 BASE PRICE: ${formatPrice(startingBid, isCaptain)}`;
-      $("playerBasePrice").className = `text-xl font-black tracking-widest uppercase transition-colors duration-300 ${isCaptain ? 'text-[var(--accent-blue)]' : 'text-[var(--accent-gold)]'}`;
+      const role = String(player.role || "").trim();
+      if (role) {
+        el.playerRole.textContent = role;
+        el.playerRoleWrap.classList.remove("hidden");
+        el.playerRoleWrap.classList.add("flex");
+      } else {
+        el.playerRole.textContent = "";
+        el.playerRoleWrap.classList.add("hidden");
+        el.playerRoleWrap.classList.remove("flex");
+      }
+
+      const age = String(player.age ?? "").trim();
+      if (age) {
+        el.playerAge.textContent = age;
+        el.playerAgeWrap.classList.remove("hidden");
+        el.playerAgeWrap.classList.add("flex");
+      } else {
+        el.playerAge.textContent = "";
+        el.playerAgeWrap.classList.add("hidden");
+        el.playerAgeWrap.classList.remove("flex");
+      }
+
+      el.playerCity.textContent = String(player.city || "").trim() || "-";
+      el.playerBatting.textContent = player.batting || "-";
+      el.playerBowling.textContent = player.bowling || "-";
+
+      el.playerBasePriceWrap.classList.remove("hidden");
+      el.playerBasePrice.textContent = `💰 BASE PRICE: ${formatPrice(startingBid, isCaptain)}`;
+      el.playerBasePrice.className = `text-xl font-black tracking-widest uppercase transition-colors duration-300 ${isCaptain ? 'text-[var(--accent-blue)]' : 'text-[var(--accent-gold)]'}`;
 
       const isReauction = Number(player.reauctionCount || 0) > 0;
-      const pStatusEl = $("playerStatus");
-      
       if (isCaptain) {
-        pStatusEl.textContent = "👑 CAPTAIN AUCTION";
-        pStatusEl.className = "inline-flex px-8 py-3 rounded-full text-[var(--accent-blue)] bg-[rgba(96,165,250,0.15)] border-2 border-[rgba(96,165,250,0.3)] text-2xl font-black tracking-widest uppercase shadow-[0_0_30px_rgba(96,165,250,0.2)] backdrop-blur-md animate-[pulseBlue_2s_infinite] mb-4 transition-colors duration-300";
+        el.playerStatus.textContent = "👑 CAPTAIN AUCTION";
+        el.playerStatus.className = "inline-flex px-8 py-3 rounded-full text-[var(--accent-blue)] bg-[rgba(96,165,250,0.15)] border-2 border-[rgba(96,165,250,0.3)] text-2xl font-black tracking-widest uppercase shadow-[0_0_30px_rgba(96,165,250,0.2)] backdrop-blur-md animate-[pulseBlue_2s_infinite] mb-4 transition-colors duration-300";
       } else if (isReauction) {
-        pStatusEl.textContent = "RE-AUCTION PLAYER";
-        pStatusEl.className = "inline-flex px-8 py-3 rounded-full text-[var(--accent-red)] bg-[rgba(248,113,113,0.15)] border-2 border-[rgba(248,113,113,0.3)] text-2xl font-black tracking-widest uppercase shadow-[0_0_30px_rgba(248,113,113,0.15)] backdrop-blur-md mb-4 transition-colors duration-300";
+        el.playerStatus.textContent = "RE-AUCTION PLAYER";
+        el.playerStatus.className = "inline-flex px-8 py-3 rounded-full text-[var(--accent-red)] bg-[rgba(248,113,113,0.15)] border-2 border-[rgba(248,113,113,0.3)] text-2xl font-black tracking-widest uppercase shadow-[0_0_30px_rgba(248,113,113,0.15)] backdrop-blur-md mb-4 transition-colors duration-300";
       } else {
-        pStatusEl.textContent = "LIVE PLAYER";
-        pStatusEl.className = "inline-flex px-8 py-3 rounded-full text-[var(--accent-gold)] bg-[var(--accent-gold-glow)] border-2 border-[rgba(251,191,36,0.3)] text-2xl font-black tracking-widest uppercase shadow-[0_0_30px_rgba(251,191,36,0.15)] backdrop-blur-md mb-4 transition-colors duration-300";
+        el.playerStatus.textContent = "LIVE PLAYER";
+        el.playerStatus.className = "inline-flex px-8 py-3 rounded-full text-[var(--accent-gold)] bg-[var(--accent-gold-glow)] border-2 border-[rgba(251,191,36,0.3)] text-2xl font-black tracking-widest uppercase shadow-[0_0_30px_rgba(251,191,36,0.15)] backdrop-blur-md mb-4 transition-colors duration-300";
       }
     }
 
@@ -852,9 +1044,9 @@
       if (soldHideTimer) clearTimeout(soldHideTimer);
       if (soldConfettiTimer) clearTimeout(soldConfettiTimer);
       if (unsoldHideTimer) clearTimeout(unsoldHideTimer);
-      $("unsoldOverlay").classList.remove("show");
+      el.unsoldOverlay.classList.remove("show");
 
-      const overlay = $("soldOverlay");
+      const overlay = el.soldOverlay;
       overlay.querySelector(".confetti-wrap")?.remove();
       
       const confetti = document.createElement("div");
@@ -869,28 +1061,27 @@
       }
       confetti.innerHTML = confettiHtml;
 
-      $("soldBadge").textContent = player.isCaptain ? "👑 CAPTAIN SOLD!" : "SOLD!";
-      $("soldBadge").className = `inline-flex px-10 py-3 rounded-full border-2 text-3xl font-black tracking-[0.2em] mb-8 transition-colors duration-500 ${player.isCaptain ? 'text-[#60a5fa] bg-[#60a5fa]/20 border-[#60a5fa]/30 shadow-[0_0_30px_rgba(96,165,250,0.2)]' : 'text-[var(--accent-green)] bg-[var(--accent-green-glow)] border-[rgba(52,211,153,0.3)] shadow-[0_0_30px_rgba(52,211,153,0.2)]'}`;
+      el.soldBadge.textContent = player.isCaptain ? "👑 CAPTAIN SOLD!" : "SOLD!";
+      el.soldBadge.className = `inline-flex px-10 py-3 rounded-full border-2 text-3xl font-black tracking-[0.2em] mb-8 transition-colors duration-500 ${player.isCaptain ? 'text-[#60a5fa] bg-[#60a5fa]/20 border-[#60a5fa]/30 shadow-[0_0_30px_rgba(96,165,250,0.2)]' : 'text-[var(--accent-green)] bg-[var(--accent-green-glow)] border-[rgba(52,211,153,0.3)] shadow-[0_0_30px_rgba(52,211,153,0.2)]'}`;
       
-      $("soldGlow").className = `absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full blur-[120px] pointer-events-none transition-colors duration-500 ${player.isCaptain ? 'bg-[#60a5fa]/25' : 'bg-[var(--accent-green-glow)]'}`;
+      el.soldGlow.className = `absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full blur-[120px] pointer-events-none transition-colors duration-500 ${player.isCaptain ? 'bg-[#60a5fa]/25' : 'bg-[var(--accent-green-glow)]'}`;
       
-      $("soldDivider").className = `w-32 h-1.5 mx-auto mb-8 rounded-full transition-colors duration-500 ${player.isCaptain ? 'bg-[#60a5fa]' : 'bg-[var(--accent-green)]'}`;
+      el.soldDivider.className = `w-32 h-1.5 mx-auto mb-8 rounded-full transition-colors duration-500 ${player.isCaptain ? 'bg-[#60a5fa]' : 'bg-[var(--accent-green)]'}`;
 
-      $("oName").textContent = (player.isCaptain ? '👑 ' : '') + (player.isIconPlayer ? '⭐ ' : '') + (player.isChitPlayer ? '🎟️ ' : '') + (player.name || "Player");
+      el.oName.textContent = (player.isCaptain ? '👑 ' : '') + (player.isIconPlayer ? '⭐ ' : '') + (player.isChitPlayer ? '🎟️ ' : '') + (player.name || "Player");
 
-      const soldCity = String(player.city || "").trim();
-      const oCityEl = $("oCity");
-      if (soldCity) {
-        oCityEl.textContent = `📍 ${soldCity}`;
-        oCityEl.classList.remove("hidden");
+      const soldMeta = buildPlayerMetaText(player);
+      if (soldMeta) {
+        el.oCity.textContent = soldMeta;
+        el.oCity.classList.remove("hidden");
       } else {
-        oCityEl.textContent = "";
-        oCityEl.classList.add("hidden");
+        el.oCity.textContent = "";
+        el.oCity.classList.add("hidden");
       }
       
-      $("oTeam").textContent = player.soldToTeamName || "Unknown Team";
-      $("oPrice").className = `text-[6.5rem] mt-3 leading-none drop-shadow-xl font-black transition-colors duration-500 ${player.isCaptain ? 'text-[#60a5fa]' : 'text-[var(--accent-gold)]'}`;
-      $("oPrice").textContent = formatPrice(player.soldPrice, player.isCaptain);
+      el.oTeam.textContent = player.soldToTeamName || "Unknown Team";
+      el.oPrice.className = `text-[6.5rem] mt-3 leading-none drop-shadow-xl font-black transition-colors duration-500 ${player.isCaptain ? 'text-[#60a5fa]' : 'text-[var(--accent-gold)]'}`;
+      el.oPrice.textContent = formatPrice(player.soldPrice, player.isCaptain);
       
       overlay.querySelector('.overlay-card-pop').prepend(confetti);
       overlay.classList.add("show");
@@ -908,37 +1099,43 @@
     function showUnsoldOverlay(player) {
       if (soldHideTimer) clearTimeout(soldHideTimer);
       if (unsoldHideTimer) clearTimeout(unsoldHideTimer);
-      $("soldOverlay").classList.remove("show");
+      el.soldOverlay.classList.remove("show");
 
-      $("uName").textContent = (player.isCaptain ? '👑 ' : '') + (player.name || "Player");
+      el.uName.textContent = (player.isCaptain ? '👑 ' : '') + (player.name || "Player");
 
-      const unsoldCity = String(player.city || "").trim();
-      const uCityEl = $("uCity");
-      if (unsoldCity) {
-        uCityEl.textContent = `📍 ${unsoldCity}`;
-        uCityEl.classList.remove("hidden");
+      const unsoldMeta = buildPlayerMetaText(player);
+      if (unsoldMeta) {
+        el.uCity.textContent = unsoldMeta;
+        el.uCity.classList.remove("hidden");
       } else {
-        uCityEl.textContent = "";
-        uCityEl.classList.add("hidden");
+        el.uCity.textContent = "";
+        el.uCity.classList.add("hidden");
       }
 
-      const overlay = $("unsoldOverlay");
-      overlay.classList.add("show");
+      el.unsoldOverlay.classList.add("show");
 
       unsoldHideTimer = setTimeout(() => {
-        overlay.classList.remove("show");
+        el.unsoldOverlay.classList.remove("show");
         unsoldHideTimer = null;
       }, 4000);
     }
 
-    function detectUpdates(players) {
+    function detectChanges(changes) {
       const isAuctionEnded = state.settings?.auctionEnded || state.settings?.status === "Ended";
+      const newlyUnsold = [];
 
-      players.forEach(player => {
-        const oldStatus = state.prevStatusMap.get(player.id);
+      for (const change of changes) {
+        const id = change.doc.id;
+        if (change.type === "removed") {
+          state.prevStatusMap.delete(id);
+          continue;
+        }
+
+        const player = { id, ...change.doc.data() };
         const newStatus = player.status || "Pending";
+        const oldStatus = state.prevStatusMap.get(id);
 
-        if (oldStatus) {
+        if (change.type === "modified" && oldStatus) {
           if (newStatus === "Sold" && oldStatus !== "Sold") {
             const capTag = player.isCaptain ? '👑 ' : '';
             const iconTag = player.isIconPlayer ? '⭐ ' : '';
@@ -947,26 +1144,29 @@
             const safeName = escapeHtml(player.name || "Player");
             const safeTeam = escapeHtml(player.soldToTeamName || "Team");
 
-            $("feedText").innerHTML = `<span class="text-[var(--accent-gold)] font-bold">${capTag}${iconTag}${chitTag}${safeName}</span> sold to <span class="text-[var(--accent-green)] font-bold">${safeTeam}</span> for <span class="${player.isCaptain ? 'text-[#60a5fa]' : 'text-[var(--text-main)]'} font-bold">${priceStr}</span>`;
+            el.feedText.innerHTML = `<span class="text-[var(--accent-gold)] font-bold">${capTag}${iconTag}${chitTag}${safeName}</span> sold to <span class="text-[var(--accent-green)] font-bold">${safeTeam}</span> for <span class="${player.isCaptain ? 'text-[#60a5fa]' : 'text-[var(--text-main)]'} font-bold">${priceStr}</span>`;
             
-            if (!isAuctionEnded && !player.isIconPlayer && !state.isFirstPlayersLoad) {
+            if (!isAuctionEnded && !player.isIconPlayer) {
               showSoldOverlay(player);
             }
-          }
-
-          if (newStatus === "Unsold" && oldStatus !== "Unsold") {
-            const capTag = player.isCaptain ? '👑 ' : '';
-            const safeName = escapeHtml(player.name || "Player");
-            $("feedText").innerHTML = `<span class="text-[var(--accent-red)] font-bold">${capTag}${safeName}</span> remained unsold.`;
-            
-            if (!isAuctionEnded && !player.isIconPlayer && !state.isFirstPlayersLoad) {
-              showUnsoldOverlay(player);
-            }
+          } else if (newStatus === "Unsold" && oldStatus !== "Unsold") {
+            newlyUnsold.push(player);
           }
         }
-      });
 
-      state.prevStatusMap = new Map(players.map(p => [p.id, p.status || "Pending"]));
+        state.prevStatusMap.set(id, newStatus);
+      }
+
+      // Trigger unsold ticker/overlay only for single live-block unsold events (skip bulk end-of-auction cleanup)
+      if (newlyUnsold.length === 1) {
+        const player = newlyUnsold[0];
+        const capTag = player.isCaptain ? '👑 ' : '';
+        const safeName = escapeHtml(player.name || "Player");
+        el.feedText.innerHTML = `<span class="text-[var(--accent-red)] font-bold">${capTag}${safeName}</span> remained unsold.`;
+        if (!isAuctionEnded && !player.isIconPlayer) {
+          showUnsoldOverlay(player);
+        }
+      }
     }
 
     function initRealtimeListeners() {
@@ -974,7 +1174,7 @@
         SETTINGS_REF,
         snap => {
           state.settings = snap.exists() ? snap.data() : null;
-          render();
+          scheduleRender(true);
         },
         err => console.error("Settings listener error:", err)
       );
@@ -983,11 +1183,7 @@
         teamsCol,
         snap => {
           state.teams = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-          render();
-          
-          if ($("teamsModal").classList.contains("show")) {
-            renderTeamsOverview();
-          }
+          scheduleRender(true);
         },
         err => console.error("Teams listener error:", err)
       );
@@ -995,34 +1191,41 @@
       unsubPlayers = onSnapshot(
         playersCol,
         snap => {
-          const players = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-          
-          if (!state.isFirstPlayersLoad) {
-            detectUpdates(players);
-          } else {
-            state.prevStatusMap = new Map(players.map(p => [p.id, p.status || "Pending"]));
+          const players = new Array(snap.docs.length);
+          const nextMap = new Map();
+
+          for (let i = 0; i < snap.docs.length; i++) {
+            const d = snap.docs[i];
+            const p = { id: d.id, ...d.data() };
+            players[i] = p;
+            nextMap.set(d.id, p);
+          }
+
+          if (state.isFirstPlayersLoad) {
+            for (const p of players) {
+              state.prevStatusMap.set(p.id, p.status || "Pending");
+            }
             state.isFirstPlayersLoad = false;
+          } else {
+            detectChanges(snap.docChanges());
           }
 
           state.players = players;
-          render();
-          
-          if ($("teamsModal").classList.contains("show")) {
-            renderTeamsOverview();
-          }
+          state.playerMap = nextMap;
+          scheduleRender(true);
+          preloadUpcomingPhotos();
         },
         err => console.error("Players listener error:", err)
       );
     }
 
     window.enterConnectScreen = () => {
-      const splash = $("splashScreen");
-      if (splash) {
-        splash.style.opacity = "0";
+      if (el.splashScreen) {
+        el.splashScreen.style.opacity = "0";
         setTimeout(() => {
-          splash.remove();
-          $("streamKeyView").style.display = "flex";
-          $("streamKeyInput").focus();
+          el.splashScreen.remove();
+          el.streamKeyView.style.display = "flex";
+          el.streamKeyInput.focus();
         }, 700);
       }
     };
@@ -1031,10 +1234,9 @@
     const urlParams = new URLSearchParams(window.location.search);
     const initialKey = (urlParams.get("key") || urlParams.get("streamKey") || "").trim();
     if (initialKey) {
-      const splash = $("splashScreen");
-      if (splash) splash.remove();
-      $("streamKeyView").style.display = "flex";
-      $("streamKeyInput").value = initialKey;
+      if (el.splashScreen) el.splashScreen.remove();
+      el.streamKeyView.style.display = "flex";
+      el.streamKeyInput.value = initialKey;
       connectWithStreamKey(initialKey);
     }
   </script>
