@@ -11,27 +11,28 @@
   <link rel="preconnect" href="https://res.cloudinary.com" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap">
 
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
       /* Modern Dark Palette */
-      --bg: #09090b; 
-      --surface: #18181b; 
-      --surface-hover: #27272a;
+      --bg: #09090b;
+      --surface: #141418;
+      --surface-elevated: #1c1c22;
+      --surface-hover: #27272f;
       --border: #27272a;
-      --border-light: rgba(255,255,255,0.08);
-      
+      --border-light: rgba(255, 255, 255, 0.08);
+
       --text-main: #fafafa;
       --text-muted: #a1a1aa;
       --text-faint: #71717a;
 
       /* Accents */
       --accent-gold: #fbbf24;
-      --accent-gold-glow: rgba(251, 191, 36, 0.2);
+      --accent-gold-glow: rgba(251, 191, 36, 0.18);
       --accent-green: #34d399;
-      --accent-green-glow: rgba(52, 211, 153, 0.2);
+      --accent-green-glow: rgba(52, 211, 153, 0.18);
       --accent-red: #f87171;
       --accent-blue: #60a5fa;
     }
@@ -40,36 +41,130 @@
       font-family: 'Inter', sans-serif;
       background-color: var(--bg);
       color: var(--text-main);
+      background-image:
+        radial-gradient(circle at 22% 52%, rgba(251, 191, 36, 0.05), transparent 45%),
+        radial-gradient(circle at 80% 25%, rgba(96, 165, 250, 0.04), transparent 40%);
     }
 
-    /* Custom Glassmorphism Utilities */
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Glass Panels & Modifiers */
     .glass-panel {
-      background: var(--surface);
+      background-color: var(--surface-elevated);
       border: 1px solid var(--border-light);
-      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.1);
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
     }
 
     .glass-panel-heavy {
-      background: rgba(24, 24, 27, 0.65);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background-color: rgba(16, 16, 20, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border-top: 1px solid var(--border-light);
       border-bottom: 1px solid var(--border-light);
     }
 
+    .card-gold-accent {
+      border-color: rgba(251, 191, 36, 0.28);
+    }
+
+    .pill-gold {
+      background-color: rgba(251, 191, 36, 0.1);
+      border-color: rgba(251, 191, 36, 0.35);
+    }
+
+    .pill-blue {
+      background-color: rgba(96, 165, 250, 0.12);
+      border-color: rgba(96, 165, 250, 0.35);
+    }
+
+    .pill-blue-captain {
+      background-color: rgba(96, 165, 250, 0.16);
+      border-color: rgba(96, 165, 250, 0.45);
+      box-shadow: 0 0 18px rgba(96, 165, 250, 0.22);
+    }
+
+    /* Responsive TV Layout Classes */
+    .player-photo-glow {
+      width: min(50vh, 36vw, 540px);
+      height: min(50vh, 36vw, 540px);
+    }
+
+    .player-photo-frame {
+      width: min(46vh, 33vw, 500px);
+      height: min(46vh, 33vw, 500px);
+    }
+
+    .player-photo-img {
+      border: 6px solid var(--surface);
+    }
+
+    /* Circular Sr. No. Badge (Top-Left of Player Image) */
+    .player-sr-badge {
+      display: none;
+      position: absolute;
+      top: 2%;
+      left: 2%;
+      width: clamp(4rem, 6.2vw, 5.5rem);
+      height: clamp(4rem, 6.2vw, 5.5rem);
+      padding: 4px;
+      border-radius: 9999px;
+      z-index: 20;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(145deg, #27272f, #141418);
+      border: 3px solid var(--accent-gold);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65), 0 0 22px rgba(251, 191, 36, 0.35);
+      color: var(--accent-gold);
+      font-size: clamp(1.1rem, 1.75vw, 1.75rem);
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease, color 0.3s ease;
+    }
+
+    .player-sr-badge.show {
+      display: flex;
+    }
+
+    .player-sr-badge.is-captain {
+      border-color: var(--accent-blue);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65), 0 0 22px rgba(96, 165, 250, 0.4);
+      color: var(--accent-blue);
+    }
+
+    .player-name-heading {
+      font-size: clamp(2.25rem, 4.4vw, 4.75rem);
+      line-height: 1.06;
+    }
+
+    .player-specs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .overlay-modal-card {
+      width: min(92vw, 820px);
+      max-height: 90vh;
+    }
+
     /* Text Gradients */
     .text-gradient-gold {
-      background: linear-gradient(to right, var(--accent-gold), #D97706);
-      -background-clip: text;
+      background: linear-gradient(to right, var(--accent-gold), #d97706);
+      background-clip: text;
+      -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
     /* Image Glow Effect */
     .photo-glow {
-      box-shadow: 0 0 80px var(--accent-gold-glow), inset 0 0 40px rgba(0,0,0,0.8);
+      box-shadow: 0 0 70px var(--accent-gold-glow), inset 0 0 36px rgba(0, 0, 0, 0.75);
     }
     .photo-glow-captain {
-      box-shadow: 0 0 80px rgba(96, 165, 250, 0.3), inset 0 0 40px rgba(0,0,0,0.8);
+      box-shadow: 0 0 70px rgba(96, 165, 250, 0.3), inset 0 0 36px rgba(0, 0, 0, 0.75);
     }
 
     /* Overlay Animations */
@@ -128,7 +223,7 @@
     }
 
     /* Custom Scrollbar for inner lists */
-    .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+    .custom-scrollbar::-webkit-scrollbar { width: 5px; }
     .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
     .custom-scrollbar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
     .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: var(--text-faint); }
@@ -148,7 +243,7 @@
 
     @keyframes pulseBlue {
       0%, 100% { box-shadow: 0 0 20px rgba(96, 165, 250, 0.2); }
-      50% { box-shadow: 0 0 40px rgba(96, 165, 250, 0.55); }
+      50% { box-shadow: 0 0 38px rgba(96, 165, 250, 0.5); }
     }
   </style>
 </head>
@@ -158,40 +253,38 @@
   <div id="splashScreen" class="fixed inset-0 bg-[#09090b] z-[999] flex flex-col items-center justify-center transition-opacity duration-700 backdrop-blur-sm">
     <div class="flex flex-col items-center w-full max-w-2xl px-6 animate-[splashElegantIn_1.5s_cubic-bezier(0.16,1,0.3,1)_forwards]">
       
-      <!-- Logo with subtle atmospheric glow and generous spacing -->
+      <!-- Logo -->
       <div class="relative mb-10">
-          <div class="absolute inset-0 bg-[var(--accent-gold)] blur-[80px] opacity-15 rounded-full scale-150"></div>
-          <img src="logo.PNG" alt="Auctify Logo" class="relative w-40 h-40 sm:w-52 sm:h-52 object-contain rounded-3xl shadow-[0_0_50px_rgba(251,191,36,0.1)] transform transition-all hover:scale-105 duration-700" onerror="this.src='https://placehold.co/200x200/18181b/fbbf24?text=Auctify'" />
+        <div class="absolute inset-0 bg-[var(--accent-gold)] blur-[80px] opacity-15 rounded-full scale-150"></div>
+        <img src="logo.PNG" alt="Auctify Logo" class="relative w-40 h-40 sm:w-52 sm:h-52 object-contain rounded-3xl shadow-[0_0_50px_rgba(251,191,36,0.1)] transform transition-all hover:scale-105 duration-700" onerror="this.src='https://placehold.co/200x200/18181b/fbbf24?text=Auctify'" />
       </div>
       
-      <!-- Typography with enhanced vertical rhythm -->
-      <div class="text-center space-y-5 mb-14">
-          <h1 class="text-5xl sm:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-100 to-[var(--accent-gold)] tracking-tight drop-shadow-lg">
-            Auctify
-          </h1>
-          <p class="text-[var(--text-muted)] font-semibold tracking-[0.3em] uppercase text-[10px] sm:text-xs opacity-80">
-            TV Dashboard View
-          </p>
+      <!-- Typography -->
+      <div class="text-center space-y-4 mb-12">
+        <h1 class="text-5xl sm:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-100 to-[var(--accent-gold)] tracking-tight drop-shadow-lg">
+          Auctify
+        </h1>
+        <p class="text-[var(--text-muted)] font-semibold tracking-[0.3em] uppercase text-[10px] sm:text-xs opacity-80">
+          TV Dashboard View
+        </p>
       </div>
 
-      <!-- Get Started Button with modern interactive sweep -->
-      <button onclick="enterConnectScreen()" class="group relative inline-flex items-center justify-center px-12 py-4 font-bold text-black uppercase tracking-[0.2em] text-sm bg-gradient-to-r from-[var(--accent-gold)] to-yellow-400 rounded-full overflow-hidden shadow-[0_0_20px_rgba(251,191,36,0.25)] transition-all hover:scale-105 hover:shadow-[0_0_35px_rgba(251,191,36,0.4)] opacity-0 animate-[fadeIn_1s_ease-out_1s_forwards]">
-          <span class="relative z-10">Enter Display</span>
-          <div class="absolute inset-0 h-full w-full bg-white/30 transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300 ease-out"></div>
+      <!-- Enter Button -->
+      <button onclick="enterConnectScreen()" class="group relative inline-flex items-center justify-center px-12 py-4 font-bold text-black uppercase tracking-[0.2em] text-sm bg-gradient-to-r from-[var(--accent-gold)] to-yellow-400 rounded-full overflow-hidden shadow-[0_0_20px_rgba(251,191,36,0.25)] transition-all hover:scale-105 hover:shadow-[0_0_35px_rgba(251,191,36,0.4)] opacity-0 animate-[fadeIn_1s_ease-out_1s_forwards] cursor-pointer">
+        <span class="relative z-10">Enter Display</span>
+        <div class="absolute inset-0 h-full w-full bg-white/30 transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300 ease-out"></div>
       </button>
-      
     </div>
 
-    <!-- Footer pushed further down to keep the center clean -->
-    <div class="absolute bottom-12 flex flex-col items-center opacity-50 hover:opacity-100 transition-opacity duration-500">
-      <p class="text-[var(--text-faint)] text-[9px] font-bold uppercase tracking-[0.2em] mb-1.5">Developed by</p>
+    <div class="absolute bottom-10 flex flex-col items-center opacity-50 hover:opacity-100 transition-opacity duration-500">
+      <p class="text-[var(--text-faint)] text-[9px] font-bold uppercase tracking-[0.2em] mb-1">Developed by</p>
       <p class="text-[var(--text-muted)] text-xs font-semibold tracking-[0.1em]">Raghav Mahendra Patel</p>
     </div>
   </div>
 
   <!-- ================= STREAM KEY CONNECT VIEW ================= -->
-  <div id="streamKeyView" style="display: none; flex-direction: column; width: 100%; height: 100%; overflow-y: auto; padding: 40px;" class="items-center justify-center relative">
-    <div class="w-full max-w-xl bg-gradient-to-b from-[var(--surface)] to-[var(--bg)] border border-[var(--border-light)] p-10 rounded-3xl shadow-2xl relative overflow-hidden">
+  <div id="streamKeyView" style="display: none; flex-direction: column; width: 100%; height: 100%; overflow-y: auto; padding: 32px;" class="items-center justify-center relative">
+    <div class="w-full max-w-xl bg-gradient-to-b from-[var(--surface-elevated)] to-[var(--bg)] border border-[var(--border-light)] p-10 rounded-3xl shadow-2xl relative overflow-hidden">
       <div class="absolute -left-24 -top-24 w-64 h-64 bg-[var(--accent-gold)] rounded-full mix-blend-screen filter blur-[100px] opacity-10 pointer-events-none"></div>
 
       <div class="relative z-10 flex flex-col items-center text-center">
@@ -214,7 +307,8 @@
               type="text"
               autocomplete="off"
               spellcheck="false"
-              class="w-full px-5 py-4 rounded-2xl bg-[var(--bg)] border border-[var(--border)] focus:border-[var(--accent-gold)] focus:outline-none text-lg font-bold tracking-widest text-[var(--text-main)] transition-colors"
+              placeholder="ENTER STREAM KEY"
+              class="w-full px-5 py-4 rounded-2xl bg-[var(--bg)] border border-[var(--border)] focus:border-[var(--accent-gold)] focus:outline-none text-lg font-bold tracking-widest text-[var(--text-main)] placeholder:text-[var(--text-faint)] transition-colors"
               required
             />
           </div>
@@ -235,153 +329,162 @@
 
   <!-- ================= MAIN APP VIEW ================= -->
   <div id="appView" style="display: none; flex-direction: column; width: 100%; height: 100%;">
-      <!-- Header -->
-      <header class="flex justify-between items-center px-10 py-5 glass-panel-heavy z-10 shrink-0 gap-6">
-        <div class="flex items-center gap-6 min-w-0">
-          <!-- Top-Left Corner Provision for Tournament Logo -->
-          <div id="headerTournamentLogoWrap" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-[var(--bg)] border border-[var(--border-light)] p-1.5 flex items-center justify-center shrink-0 shadow-[0_0_25px_rgba(251,191,36,0.12)] overflow-hidden">
-            <img id="headerTournamentLogo" src="" alt="Tournament Logo" class="w-full h-full object-contain rounded-xl hidden" decoding="async" />
-            <div id="headerTournamentLogoFallback" class="w-full h-full rounded-xl bg-[var(--surface)] flex items-center justify-center text-2xl sm:text-3xl font-black text-[var(--accent-gold)]">
-              🏏
-            </div>
-          </div>
-          
-          <div class="flex flex-col min-w-0">
-            <h1 class="text-4xl font-black tracking-tight text-[var(--text-main)] flex items-center gap-3">
-              <span>AUCTION</span>
-              <span class="text-[var(--accent-gold)]">LIVE</span>
-            </h1>
-            <p id="headerTournament" class="text-[var(--text-muted)] font-black mt-1.5 tracking-[0.2em] uppercase text-lg drop-shadow-md truncate">Loading Database...</p>
+    <!-- Header -->
+    <header class="flex justify-between items-center px-8 xl:px-10 py-3 glass-panel-heavy z-10 shrink-0 gap-6">
+      <div class="flex items-center gap-4 xl:gap-5 min-w-0">
+        <!-- Tournament Logo -->
+        <div id="headerTournamentLogoWrap" class="w-12 h-12 xl:w-16 xl:h-16 rounded-2xl bg-[var(--bg)] border border-[var(--border-light)] p-1.5 flex items-center justify-center shrink-0 shadow-[0_0_24px_rgba(251,191,36,0.12)] overflow-hidden">
+          <img id="headerTournamentLogo" src="" alt="Tournament Logo" class="w-full h-full object-contain rounded-xl hidden" decoding="async" />
+          <div id="headerTournamentLogoFallback" class="w-full h-full rounded-xl bg-[var(--surface-elevated)] flex items-center justify-center text-2xl font-black text-[var(--accent-gold)]">
+            🏏
           </div>
         </div>
+        
+        <div class="flex flex-col min-w-0">
+          <h1 class="text-2xl xl:text-3xl font-black tracking-tight text-[var(--text-main)] flex items-center gap-2.5 leading-none">
+            <span>AUCTION</span>
+            <span class="text-[var(--accent-gold)]">LIVE</span>
+          </h1>
+          <p id="headerTournament" class="text-[var(--text-muted)] font-extrabold mt-1 tracking-[0.18em] uppercase text-xs xl:text-base drop-shadow-sm truncate">Loading Database...</p>
+        </div>
+      </div>
 
-        <div class="flex items-center gap-4 shrink-0">
-          <!-- Teams Overview Button -->
-          <button id="teamsOverviewBtn" class="px-6 py-2.5 rounded-full font-black text-sm tracking-widest text-[var(--text-main)] bg-[var(--surface)] border border-[var(--border)] shadow-[0_0_15px_rgba(0,0,0,0.2)] hover:bg-[var(--surface-hover)] hover:border-[var(--border-light)] transition-all cursor-pointer flex items-center gap-2">
-            📋 TEAMS
-          </button>
+      <div class="flex items-center gap-3.5 shrink-0">
+        <button id="teamsOverviewBtn" class="px-5 py-2 rounded-full font-black text-xs xl:text-sm tracking-widest text-[var(--text-main)] bg-[var(--surface-elevated)] border border-[var(--border)] shadow-[0_4px_16px_rgba(0,0,0,0.25)] hover:bg-[var(--surface-hover)] hover:border-[rgba(251,191,36,0.45)] transition-all cursor-pointer flex items-center gap-2">
+          📋 TEAMS
+        </button>
 
-          <div id="liveBadge" class="px-6 py-2.5 rounded-full font-black text-xl tracking-widest text-[var(--accent-green)] bg-[var(--accent-green-glow)] border border-[rgba(52,211,153,0.3)] shadow-[0_0_15px_rgba(52,211,153,0.2)] animate-pulse">
-            ● LIVE
+        <div id="liveBadge" class="px-5 py-2 rounded-full font-black text-xs xl:text-base tracking-widest text-[var(--accent-green)] bg-[var(--accent-green-glow)] border border-[rgba(52,211,153,0.3)] shadow-[0_0_15px_rgba(52,211,153,0.2)] animate-pulse">
+          ● LIVE
+        </div>
+      </div>
+    </header>
+
+    <!-- Stats Strip (7 Uniform Columns) -->
+    <section class="grid grid-cols-7 gap-3 xl:gap-4 px-8 xl:px-10 py-2.5 bg-[rgba(20,20,24,0.85)] border-b border-[var(--border-light)] shrink-0 z-10 relative">
+      <div class="glass-panel rounded-xl px-2.5 py-2 flex flex-col items-center justify-center group">
+        <span class="text-[var(--text-muted)] text-[10px] xl:text-[11px] font-bold uppercase tracking-widest mb-0.5">Teams</span>
+        <b id="sTeams" class="text-xl xl:text-3xl font-black text-[var(--text-main)] tabular-nums leading-tight group-hover:text-[var(--accent-gold)] transition-colors">0</b>
+      </div>
+      <div class="glass-panel rounded-xl px-2.5 py-2 flex flex-col items-center justify-center group">
+        <span class="text-[var(--text-muted)] text-[10px] xl:text-[11px] font-bold uppercase tracking-widest mb-0.5">Players</span>
+        <b id="sPlayers" class="text-xl xl:text-3xl font-black text-[var(--text-main)] tabular-nums leading-tight group-hover:text-[var(--accent-gold)] transition-colors">0</b>
+      </div>
+      <div class="glass-panel card-gold-accent rounded-xl px-2.5 py-2 flex flex-col items-center justify-center">
+        <span class="text-[var(--text-muted)] text-[10px] xl:text-[11px] font-bold uppercase tracking-widest mb-0.5">Purse</span>
+        <b id="sPurse" class="text-xl xl:text-3xl font-black text-[var(--accent-gold)] tabular-nums whitespace-nowrap leading-tight">0</b>
+      </div>
+      <div class="glass-panel rounded-xl px-2.5 py-2 flex flex-col items-center justify-center">
+        <span class="text-[var(--text-muted)] text-[10px] xl:text-[11px] font-bold uppercase tracking-widest mb-0.5">Round</span>
+        <b id="sRound" class="text-xl xl:text-3xl font-black text-[var(--accent-blue)] tabular-nums leading-tight">1</b>
+      </div>
+      <div class="glass-panel rounded-xl px-2.5 py-2 flex flex-col items-center justify-center">
+        <span class="text-[var(--text-muted)] text-[10px] xl:text-[11px] font-bold uppercase tracking-widest mb-0.5">Sold</span>
+        <b id="sSold" class="text-xl xl:text-3xl font-black text-[var(--accent-green)] tabular-nums leading-tight">0</b>
+      </div>
+      <div class="glass-panel rounded-xl px-2.5 py-2 flex flex-col items-center justify-center">
+        <span class="text-[var(--text-muted)] text-[10px] xl:text-[11px] font-bold uppercase tracking-widest mb-0.5">Unsold</span>
+        <b id="sUnsold" class="text-xl xl:text-3xl font-black text-[var(--accent-red)] tabular-nums leading-tight">0</b>
+      </div>
+      <div class="glass-panel rounded-xl px-2.5 py-2 flex flex-col items-center justify-center">
+        <span class="text-[var(--text-muted)] text-[10px] xl:text-[11px] font-bold uppercase tracking-widest mb-0.5">Pending</span>
+        <b id="sPending" class="text-xl xl:text-3xl font-black text-[var(--text-muted)] tabular-nums leading-tight">0</b>
+      </div>
+    </section>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 min-h-0 flex items-center px-8 xl:px-16 py-5 xl:py-8 gap-8 xl:gap-14 overflow-hidden relative">
+      
+      <!-- Left Column: Player Photo -->
+      <section class="w-[42%] h-full flex items-center justify-center relative shrink-0">
+        <div id="photoGlowBg" class="player-photo-glow absolute bg-[var(--accent-gold-glow)] rounded-full blur-[100px] pointer-events-none transition-colors duration-500"></div>
+        <div id="photoFrame" class="player-photo-frame relative rounded-full p-2 bg-gradient-to-br from-[var(--accent-gold)] to-[var(--surface)] photo-glow z-10 transition-all duration-300">
+          <div id="playerSrNoWrap" class="player-sr-badge tabular-nums" aria-label="Player Serial Number">
+            <span id="playerSrNo"></span>
           </div>
-        </div>
-      </header>
-
-      <!-- Stats Strip (Desktop Optimized Grid) -->
-      <section class="grid grid-cols-7 gap-4 px-10 py-4 bg-[var(--surface)] border-b border-[var(--border-light)] shrink-0 z-10 relative">
-        <div class="glass-panel rounded-xl p-3 flex flex-col items-center justify-center relative overflow-hidden group">
-          <span class="text-[var(--text-muted)] text-xs font-bold uppercase tracking-wider mb-1">Teams</span>
-          <b id="sTeams" class="text-3xl font-black text-[var(--text-main)] group-hover:text-[var(--accent-gold)] transition-colors">0</b>
-        </div>
-        <div class="glass-panel rounded-xl p-3 flex flex-col items-center justify-center relative overflow-hidden group">
-          <span class="text-[var(--text-muted)] text-xs font-bold uppercase tracking-wider mb-1">Players</span>
-          <b id="sPlayers" class="text-3xl font-black text-[var(--text-main)] group-hover:text-[var(--accent-gold)] transition-colors">0</b>
-        </div>
-        <div class="glass-panel rounded-xl p-3 flex flex-col items-center justify-center relative overflow-hidden group">
-          <span class="text-[var(--text-muted)] text-xs font-bold uppercase tracking-wider mb-1">Purse</span>
-          <b id="sPurse" class="text-3xl font-black text-[var(--accent-gold)]">0</b>
-        </div>
-        <div class="glass-panel rounded-xl p-3 flex flex-col items-center justify-center relative overflow-hidden group">
-          <span class="text-[var(--text-muted)] text-xs font-bold uppercase tracking-wider mb-1">Round</span>
-          <b id="sRound" class="text-3xl font-black text-[var(--accent-blue)]">1</b>
-        </div>
-        <div class="glass-panel rounded-xl p-3 flex flex-col items-center justify-center relative overflow-hidden group">
-          <span class="text-[var(--text-muted)] text-xs font-bold uppercase tracking-wider mb-1">Sold</span>
-          <b id="sSold" class="text-3xl font-black text-[var(--accent-green)]">0</b>
-        </div>
-        <div class="glass-panel rounded-xl p-3 flex flex-col items-center justify-center relative overflow-hidden group">
-          <span class="text-[var(--text-muted)] text-xs font-bold uppercase tracking-wider mb-1">Unsold</span>
-          <b id="sUnsold" class="text-3xl font-black text-[var(--accent-red)]">0</b>
-        </div>
-        <div class="glass-panel rounded-xl p-3 flex flex-col items-center justify-center relative overflow-hidden group">
-          <span class="text-[var(--text-muted)] text-xs font-bold uppercase tracking-wider mb-1">Pending</span>
-          <b id="sPending" class="text-3xl font-black text-[var(--text-muted)]">0</b>
+          <img id="playerPhoto" 
+               src="https://placehold.co/800x800/18181b/a1a1aa?text=Awaiting+Player" 
+               alt="Player" 
+               decoding="async"
+               fetchpriority="high"
+               class="player-photo-img w-full h-full rounded-full object-cover bg-[var(--surface)]">
         </div>
       </section>
 
-      <!-- Main Content Area -->
-      <main class="flex-1 flex px-16 py-12 gap-20 overflow-hidden relative">
-        
-        <!-- Left Column: Player Photo -->
-        <section class="w-5/12 flex items-center justify-end relative">
-          <div id="photoGlowBg" class="absolute w-[600px] h-[600px] bg-[var(--accent-gold-glow)] rounded-full blur-[100px] pointer-events-none transition-colors duration-500"></div>
-          <div id="photoFrame" class="relative w-[55vh] h-[55vh] max-w-[600px] max-h-[600px] rounded-full p-2 bg-gradient-to-br from-[var(--accent-gold)] to-[var(--surface)] photo-glow z-10 transition-all duration-300">
-            <img id="playerPhoto" 
-                 src="https://placehold.co/800x800/18181b/a1a1aa?text=Awaiting+Player" 
-                 alt="Player" 
-                 decoding="async"
-                 fetchpriority="high"
-                 class="w-full h-full rounded-full object-cover border-8 border-[var(--surface)] bg-[var(--surface)]">
-          </div>
-        </section>
-
-        <!-- Right Column: Player Details -->
-        <section class="w-7/12 flex flex-col justify-center gap-8 z-10">
-          <div>
-            <div id="playerStatus" class="inline-flex px-8 py-3 rounded-full text-[var(--text-muted)] bg-[var(--surface)] border-2 border-[var(--border)] text-2xl font-black tracking-widest uppercase mb-4 transition-colors duration-300">
-              Waiting For Next Player
-            </div>
-
-            <div id="playerBasePriceWrap" class="hidden mt-4 animate-[fadeIn_0.3s_ease-out]">
-               <span id="playerBasePrice" class="text-xl font-black tracking-widest uppercase text-[var(--accent-gold)] transition-colors duration-300">💰 Base Price: 0 PTS</span>
-            </div>
+      <!-- Right Column: Player Details -->
+      <section class="w-[58%] flex flex-col justify-center gap-4 xl:gap-5 z-10 min-w-0">
+        <!-- Top Status & Round Bar -->
+        <div class="flex flex-wrap items-center gap-3">
+          <div id="playerStatus" class="inline-flex items-center px-5 py-2 rounded-full text-[var(--text-muted)] bg-[var(--surface-elevated)] border-2 border-[var(--border)] text-sm xl:text-lg font-black tracking-[0.16em] uppercase transition-colors duration-300">
+            Waiting For Next Player
           </div>
 
-          <h2 id="playerName" class="text-[5.5rem] leading-[1.1] font-black uppercase tracking-tighter text-[var(--text-main)] drop-shadow-2xl">
-            NO PLAYER <br> <span class="text-[var(--text-faint)]">LOADED</span>
-          </h2>
-
-          <div class="flex flex-wrap gap-4 mt-2">
-            <div id="playerRoleWrap" class="hidden items-center gap-3 px-6 py-3 rounded-2xl glass-panel border-[rgba(251,191,36,0.25)]">
-              <span class="text-[var(--text-muted)] font-bold uppercase text-sm">Role</span>
-              <span id="playerRole" class="text-xl font-black text-[var(--accent-gold)]"></span>
-            </div>
-            <div id="playerAgeWrap" class="hidden items-center gap-3 px-6 py-3 rounded-2xl glass-panel">
-              <span class="text-[var(--text-muted)] font-bold uppercase text-sm">Age</span>
-              <span id="playerAge" class="text-xl font-black text-[var(--text-main)]"></span>
-            </div>
-            <div class="flex items-center gap-3 px-6 py-3 rounded-2xl glass-panel">
-              <span class="text-[var(--text-muted)] font-bold uppercase text-sm">City</span>
-              <span id="playerCity" class="text-xl font-black text-[var(--text-main)]">N/A</span>
-            </div>
-            <div class="flex items-center gap-3 px-6 py-3 rounded-2xl glass-panel">
-              <span class="text-[var(--text-muted)] font-bold uppercase text-sm">Batting</span>
-              <span id="playerBatting" class="text-xl font-black text-[var(--text-main)]">N/A</span>
-            </div>
-            <div class="flex items-center gap-3 px-6 py-3 rounded-2xl glass-panel">
-              <span class="text-[var(--text-muted)] font-bold uppercase text-sm">Bowling</span>
-              <span id="playerBowling" class="text-xl font-black text-[var(--text-main)]">N/A</span>
-            </div>
-            <div id="playerRoundWrap" class="flex items-center gap-3 px-6 py-3 rounded-2xl glass-panel bg-[rgba(96,165,250,0.1)] border-[rgba(96,165,250,0.3)] transition-colors duration-300">
-              <span id="playerRound" class="text-xl font-black text-[var(--accent-blue)]">Round 1</span>
-            </div>
-          </div>
-        </section>
-      </main>
-
-      <!-- Footer Feed / Ticker -->
-      <footer class="glass-panel-heavy shrink-0 py-4 px-10 flex items-center gap-8 relative z-20">
-        <div class="flex items-center gap-3 bg-[var(--accent-gold)] text-black px-6 py-2 rounded-lg font-black tracking-widest uppercase shrink-0">
-          <span class="animate-pulse">●</span> Live Update
-        </div>
-        <div class="flex-1 overflow-hidden">
-          <div id="feedText" class="text-3xl font-semibold text-[var(--text-main)] whitespace-nowrap truncate tracking-wide">
-            Waiting for auction events to begin...
+          <div id="playerRoundWrap" class="inline-flex items-center gap-2 px-5 py-2 rounded-full glass-panel pill-blue transition-colors duration-300">
+            <span id="playerRound" class="text-sm xl:text-base font-black text-[var(--accent-blue)] uppercase tracking-wider">Round 1</span>
           </div>
         </div>
-      </footer>
+
+        <!-- Player Name -->
+        <h2 id="playerName" class="player-name-heading font-black uppercase tracking-tight text-[var(--text-main)] drop-shadow-2xl break-words">
+          NO PLAYER <br> <span class="text-[var(--text-faint)]">LOADED</span>
+        </h2>
+
+        <!-- Base Price Pill -->
+        <div id="playerBasePriceWrap" class="hidden animate-[fadeIn_0.3s_ease-out]">
+          <div id="playerBasePriceBox" class="inline-flex items-center gap-2.5 px-5 py-2 rounded-2xl bg-[rgba(251,191,36,0.08)] border border-[rgba(251,191,36,0.28)] transition-colors duration-300">
+            <span id="playerBasePrice" class="text-sm xl:text-xl font-black tracking-[0.14em] uppercase text-[var(--accent-gold)] tabular-nums transition-colors duration-300">💰 BASE PRICE: 0 PTS</span>
+          </div>
+        </div>
+
+        <!-- Structured Player Specs Grid -->
+        <div class="player-specs-grid mt-1 max-w-4xl">
+          <div id="playerCategoryWrap" class="hidden flex-col justify-center px-4 py-3 rounded-2xl glass-panel card-gold-accent">
+            <span class="text-[var(--text-faint)] font-bold uppercase text-[10px] xl:text-[11px] tracking-widest mb-0.5">Category</span>
+            <span id="playerCategory" class="text-base xl:text-xl font-black text-[var(--accent-gold)] truncate"></span>
+          </div>
+          <div id="playerAgeWrap" class="hidden flex-col justify-center px-4 py-3 rounded-2xl glass-panel">
+            <span class="text-[var(--text-faint)] font-bold uppercase text-[10px] xl:text-[11px] tracking-widest mb-0.5">Age</span>
+            <span id="playerAge" class="text-base xl:text-xl font-black text-[var(--text-main)] tabular-nums truncate"></span>
+          </div>
+          <div class="flex flex-col justify-center px-4 py-3 rounded-2xl glass-panel">
+            <span class="text-[var(--text-faint)] font-bold uppercase text-[10px] xl:text-[11px] tracking-widest mb-0.5">Region</span>
+            <span id="playerRegion" class="text-base xl:text-xl font-black text-[var(--text-main)] truncate">N/A</span>
+          </div>
+          <div class="flex flex-col justify-center px-4 py-3 rounded-2xl glass-panel">
+            <span class="text-[var(--text-faint)] font-bold uppercase text-[10px] xl:text-[11px] tracking-widest mb-0.5">Batting</span>
+            <span id="playerBatting" class="text-base xl:text-xl font-black text-[var(--text-main)] truncate">N/A</span>
+          </div>
+          <div class="flex flex-col justify-center px-4 py-3 rounded-2xl glass-panel">
+            <span class="text-[var(--text-faint)] font-bold uppercase text-[10px] xl:text-[11px] tracking-widest mb-0.5">Bowling</span>
+            <span id="playerBowling" class="text-base xl:text-xl font-black text-[var(--text-main)] truncate">N/A</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer Feed / Ticker -->
+    <footer class="glass-panel-heavy shrink-0 py-3 px-8 xl:px-10 flex items-center gap-6 relative z-20">
+      <div class="flex items-center gap-2.5 bg-[var(--accent-gold)] text-black px-4 py-1.5 rounded-lg text-xs xl:text-sm font-black tracking-widest uppercase shrink-0">
+        <span class="animate-pulse">●</span> Live Update
+      </div>
+      <div class="flex-1 overflow-hidden">
+        <div id="feedText" class="text-lg xl:text-2xl font-semibold text-[var(--text-main)] whitespace-nowrap truncate tracking-wide">
+          Waiting for auction events to begin...
+        </div>
+      </div>
+    </footer>
   </div>
 
   <!-- Teams Overview Modal (Grid Layout) -->
   <div id="teamsModal" class="fixed inset-0 z-[60] flex items-center justify-center bg-[rgba(9,9,11,0.9)] backdrop-blur-2xl result-overlay">
-    <div class="relative w-[95vw] max-w-[1600px] h-[90vh] flex flex-col p-10 rounded-[2rem] bg-[var(--bg)] border border-[var(--border)] shadow-[0_40px_100px_rgba(0,0,0,0.8)] overflow-hidden">
+    <div class="relative w-[95vw] max-w-[1600px] h-[90vh] flex flex-col p-8 xl:p-10 rounded-[2rem] bg-[var(--bg)] border border-[var(--border)] shadow-[0_40px_100px_rgba(0,0,0,0.8)] overflow-hidden">
       <div class="flex justify-between items-center mb-6 shrink-0 border-b border-[var(--border-light)] pb-4">
-        <h2 class="text-4xl font-black tracking-widest text-[var(--text-main)] drop-shadow-md">TEAMS & PLAYERS OVERVIEW</h2>
+        <h2 class="text-2xl xl:text-4xl font-black tracking-widest text-[var(--text-main)] drop-shadow-md">TEAMS & PLAYERS OVERVIEW</h2>
         <button id="closeTeamsBtn" class="text-[var(--text-muted)] hover:text-[var(--accent-red)] text-5xl leading-none font-light transition-colors cursor-pointer">&times;</button>
       </div>
       
       <!-- List Area -->
-      <div id="teamsListContainer" class="flex-1 overflow-y-auto grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-x-6 gap-y-12 pr-2 pb-4 custom-scrollbar">
+      <div id="teamsListContainer" class="flex-1 overflow-y-auto grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-x-6 gap-y-8 pr-2 pb-4 custom-scrollbar">
         <!-- Dynamically Populated -->
       </div>
     </div>
@@ -389,20 +492,20 @@
 
   <!-- Sold Overlay -->
   <div id="soldOverlay" class="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(9,9,11,0.85)] backdrop-blur-xl result-overlay">
-    <div class="overlay-card-pop relative w-[800px] p-16 text-center rounded-[3rem] bg-[var(--surface)] border border-[var(--border-light)] shadow-[0_24px_64px_rgba(0,0,0,0.5)] overflow-hidden">
-      <div id="soldGlow" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[var(--accent-green-glow)] rounded-full blur-[120px] pointer-events-none transition-colors duration-500"></div>
+    <div class="overlay-card-pop overlay-modal-card relative p-10 sm:p-14 text-center rounded-[2.5rem] bg-[var(--surface-elevated)] border border-[var(--border-light)] shadow-[0_24px_64px_rgba(0,0,0,0.55)] overflow-hidden">
+      <div id="soldGlow" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[550px] bg-[var(--accent-green-glow)] rounded-full blur-[120px] pointer-events-none transition-colors duration-500"></div>
 
       <div class="relative z-10 flex flex-col items-center">
-        <div id="soldBadge" class="inline-flex px-10 py-3 rounded-full text-[var(--accent-green)] bg-[var(--accent-green-glow)] border-2 border-[rgba(52,211,153,0.3)] text-3xl font-black tracking-[0.2em] mb-8 shadow-[0_0_30px_rgba(52,211,153,0.2)] transition-colors duration-500">
+        <div id="soldBadge" class="inline-flex px-9 py-2.5 rounded-full text-[var(--accent-green)] bg-[var(--accent-green-glow)] border-2 border-[rgba(52,211,153,0.3)] text-2xl sm:text-3xl font-black tracking-[0.2em] mb-6 shadow-[0_0_30px_rgba(52,211,153,0.2)] transition-colors duration-500">
           SOLD!
         </div>
-        <h2 id="oName" class="text-7xl font-black uppercase text-[var(--text-main)] mb-6 drop-shadow-lg leading-tight">Player Name</h2>
-        <p id="oCity" class="hidden text-2xl font-bold uppercase tracking-[0.2em] text-[var(--text-muted)] -mt-3 mb-6"></p>
-        <div id="soldDivider" class="w-32 h-1.5 bg-[var(--accent-green)] mx-auto mb-8 rounded-full transition-colors duration-500"></div>
-        <p class="text-4xl font-bold text-[var(--text-muted)] flex flex-col gap-4">
-          <span class="text-[var(--text-faint)] text-2xl uppercase tracking-widest">Bought by</span>
-          <span id="oTeam" class="text-white text-5xl font-black drop-shadow-md">Team Name</span>
-          <span id="oPrice" class="text-[var(--accent-gold)] text-[6.5rem] mt-3 leading-none drop-shadow-xl font-black transition-colors duration-500">0 PTS</span>
+        <h2 id="oName" class="text-5xl sm:text-6xl font-black uppercase text-[var(--text-main)] mb-4 drop-shadow-lg leading-tight break-words max-w-full">Player Name</h2>
+        <p id="oRegion" class="hidden text-lg sm:text-xl font-bold uppercase tracking-[0.18em] text-[var(--text-muted)] mb-5"></p>
+        <div id="soldDivider" class="w-28 h-1.5 bg-[var(--accent-green)] mx-auto mb-6 rounded-full transition-colors duration-500"></div>
+        <p class="text-3xl font-bold text-[var(--text-muted)] flex flex-col gap-3">
+          <span class="text-[var(--text-faint)] text-lg sm:text-xl uppercase tracking-widest">Bought by</span>
+          <span id="oTeam" class="text-white text-4xl sm:text-5xl font-black drop-shadow-md">Team Name</span>
+          <span id="oPrice" class="text-[var(--accent-gold)] text-6xl sm:text-[5.5rem] mt-2 leading-none drop-shadow-xl font-black tabular-nums transition-colors duration-500">0 PTS</span>
         </p>
       </div>
     </div>
@@ -410,17 +513,17 @@
 
   <!-- Unsold Overlay -->
   <div id="unsoldOverlay" class="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(9,9,11,0.85)] backdrop-blur-xl result-overlay">
-    <div class="overlay-card-unsold relative w-[800px] p-16 text-center rounded-[3rem] bg-[var(--surface)] border border-[rgba(248,113,113,0.3)] shadow-[0_24px_64px_rgba(0,0,0,0.5)] overflow-hidden">
-      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[rgba(248,113,113,0.1)] rounded-full blur-[120px] pointer-events-none"></div>
+    <div class="overlay-card-unsold overlay-modal-card relative p-10 sm:p-14 text-center rounded-[2.5rem] bg-[var(--surface-elevated)] border border-[rgba(248,113,113,0.3)] shadow-[0_24px_64px_rgba(0,0,0,0.55)] overflow-hidden">
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[550px] bg-[rgba(248,113,113,0.1)] rounded-full blur-[120px] pointer-events-none"></div>
 
       <div class="relative z-10 flex flex-col items-center">
-        <div class="inline-flex px-10 py-3 rounded-full text-[var(--accent-red)] bg-[rgba(248,113,113,0.15)] border-2 border-[rgba(248,113,113,0.3)] text-3xl font-black tracking-[0.2em] mb-8 shadow-[0_0_30px_rgba(239,68,68,0.2)]">
+        <div class="inline-flex px-9 py-2.5 rounded-full text-[var(--accent-red)] bg-[rgba(248,113,113,0.15)] border-2 border-[rgba(248,113,113,0.3)] text-2xl sm:text-3xl font-black tracking-[0.2em] mb-6 shadow-[0_0_30px_rgba(239,68,68,0.2)]">
           UNSOLD
         </div>
-        <h2 id="uName" class="text-7xl font-black uppercase text-[var(--text-main)] mb-6 drop-shadow-lg leading-tight">Player Name</h2>
-        <p id="uCity" class="hidden text-2xl font-bold uppercase tracking-[0.2em] text-[var(--text-muted)] -mt-3 mb-6"></p>
-        <div class="w-32 h-1.5 bg-[var(--accent-red)] mx-auto mb-8 rounded-full"></div>
-        <p class="text-[var(--text-muted)] text-2xl uppercase tracking-widest font-bold">No Bids Received</p>
+        <h2 id="uName" class="text-5xl sm:text-6xl font-black uppercase text-[var(--text-main)] mb-4 drop-shadow-lg leading-tight break-words max-w-full">Player Name</h2>
+        <p id="uRegion" class="hidden text-lg sm:text-xl font-bold uppercase tracking-[0.18em] text-[var(--text-muted)] mb-5"></p>
+        <div class="w-28 h-1.5 bg-[var(--accent-red)] mx-auto mb-6 rounded-full"></div>
+        <p class="text-[var(--text-muted)] text-xl sm:text-2xl uppercase tracking-widest font-bold">No Bids Received</p>
       </div>
     </div>
   </div>
@@ -429,16 +532,17 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getFirestore, doc, collection, onSnapshot, getDocs, query, where } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    const firebaseConfig = {
-      apiKey: "AIzaSyBB9VJE5KQ7hNkuGVp1KYoUo6GHlblC6eI",
-      authDomain: "cricket-auction-e470e.firebaseapp.com",
-      databaseURL: "https://cricket-auction-e470e-default-rtdb.asia-southeast1.firebasedatabase.app",
-      projectId: "cricket-auction-e470e",
-      storageBucket: "cricket-auction-e470e.firebasestorage.app",
-      messagingSenderId: "939681299699",
-      appId: "1:939681299699:web:8c62302c035251fa37cb86",
-      measurementId: "G-5T553ZD6BQ"
-    };
+    // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyA33l9KR8Rnjob9QHfZbEa4aSHaNdDc0r0",
+  authDomain: "auctify-7f830.firebaseapp.com",
+  databaseURL: "https://auctify-7f830-default-rtdb.firebaseio.com",
+  projectId: "auctify-7f830",
+  storageBucket: "auctify-7f830.firebasestorage.app",
+  messagingSenderId: "188915754238",
+  appId: "1:188915754238:web:167e869ad87175da7971af",
+  measurementId: "G-2DFKFVN3QL"
+};
 
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
@@ -458,12 +562,14 @@
     let unsoldHideTimer = null;
     let rafId = null;
     let needsTeamsModalRender = false;
+    let isEnteringConnect = false;
 
     const state = {
       settings: null,
       teams: [],
       players: [],
       playerMap: new Map(),
+      playerSrNoMap: new Map(),
       prevStatusMap: new Map(),
       preloadedUrls: new Set(),
       isFirstPlayersLoad: true,
@@ -472,7 +578,7 @@
 
     const $ = id => document.getElementById(id);
 
-    // Cached DOM references for minimal DOM lookup overhead
+    // Cached DOM references
     const el = {
       splashScreen: $("splashScreen"),
       streamKeyView: $("streamKeyView"),
@@ -497,13 +603,16 @@
       playerPhoto: $("playerPhoto"),
       playerStatus: $("playerStatus"),
       playerBasePriceWrap: $("playerBasePriceWrap"),
+      playerBasePriceBox: $("playerBasePriceBox"),
       playerBasePrice: $("playerBasePrice"),
       playerName: $("playerName"),
-      playerRoleWrap: $("playerRoleWrap"),
-      playerRole: $("playerRole"),
+      playerSrNoWrap: $("playerSrNoWrap"),
+      playerSrNo: $("playerSrNo"),
+      playerCategoryWrap: $("playerCategoryWrap"),
+      playerCategory: $("playerCategory"),
       playerAgeWrap: $("playerAgeWrap"),
       playerAge: $("playerAge"),
-      playerCity: $("playerCity"),
+      playerRegion: $("playerRegion"),
       playerBatting: $("playerBatting"),
       playerBowling: $("playerBowling"),
       playerRoundWrap: $("playerRoundWrap"),
@@ -517,12 +626,12 @@
       soldBadge: $("soldBadge"),
       soldDivider: $("soldDivider"),
       oName: $("oName"),
-      oCity: $("oCity"),
+      oRegion: $("oRegion"),
       oTeam: $("oTeam"),
       oPrice: $("oPrice"),
       unsoldOverlay: $("unsoldOverlay"),
       uName: $("uName"),
-      uCity: $("uCity")
+      uRegion: $("uRegion")
     };
 
     // Formatting & Safety Helpers
@@ -538,17 +647,59 @@
       const str = String(val);
       if (node.textContent !== str) node.textContent = str;
     }
-    function money(v) { return Number(v || 0).toLocaleString("en-IN") + " PTS"; }
-    function rupees(v) { return "₹ " + Number(v || 0).toLocaleString("en-IN"); }
+    function parseNumeric(v) {
+      if (typeof v === "number") return Number.isFinite(v) ? v : 0;
+      const cleaned = String(v ?? "").replace(/[^0-9.-]/g, "");
+      const num = Number(cleaned);
+      return Number.isFinite(num) ? num : 0;
+    }
+    function formatNumber(v) { return parseNumeric(v).toLocaleString("en-IN"); }
+    function money(v) { return formatNumber(v) + " PTS"; }
+    function rupees(v) { return "₹ " + formatNumber(v); }
     function formatPrice(v, isCaptain) { return isCaptain ? rupees(v) : money(v); }
-    function placeholder(text = "?") { return `https://placehold.co/800x800/18181b/a1a1aa?text=${encodeURIComponent(text || "?")}`; }
+    function placeholder(text = "?") {
+      const encoded = encodeURIComponent(text || "?").replace(/'/g, "%27");
+      return `https://placehold.co/800x800/18181b/a1a1aa?text=${encoded}`;
+    }
+
+    function getPlayerCategory(player) {
+      return String(player?.category || player?.role || "").trim();
+    }
+
+    function getPlayerRegion(player) {
+      return String(player?.region || player?.city || "").trim();
+    }
+
+    function getPlayerSrNo(playerId) {
+      return state.playerSrNoMap.get(playerId) ?? null;
+    }
+
+    function computeAlphabeticalSrNoMap(players) {
+      const sorted = [...players].sort((a, b) => {
+        const nameCmp = String(a.name || "").trim().localeCompare(
+          String(b.name || "").trim(),
+          undefined,
+          { sensitivity: "base", numeric: true }
+        );
+        if (nameCmp !== 0) return nameCmp;
+        return String(a.id || "").localeCompare(String(b.id || ""));
+      });
+
+      const map = new Map();
+      for (let i = 0; i < sorted.length; i++) {
+        map.set(sorted[i].id, i + 1);
+      }
+      return map;
+    }
 
     function buildPlayerMetaText(player) {
       const parts = [];
-      const role = String(player.role || "").trim();
-      const city = String(player.city || "").trim();
-      if (role) parts.push(role);
-      if (city) parts.push(`📍 ${city}`);
+      const srNo = getPlayerSrNo(player.id);
+      const category = getPlayerCategory(player);
+      const region = getPlayerRegion(player);
+      if (srNo !== null) parts.push(`Sr. No. #${srNo}`);
+      if (category) parts.push(category);
+      if (region) parts.push(`📍 ${region}`);
       return parts.join("  •  ");
     }
 
@@ -687,6 +838,7 @@
       state.teams = [];
       state.players = [];
       state.playerMap.clear();
+      state.playerSrNoMap.clear();
       state.prevStatusMap.clear();
       state.preloadedUrls.clear();
       state.isFirstPlayersLoad = true;
@@ -758,8 +910,8 @@
         }
       }
 
-      const playersPerTeam = Number(state.settings?.playersPerTeam || 0);
-      const basePrice = Number(state.settings?.basePrice || 0);
+      const playersPerTeam = parseNumeric(state.settings?.playersPerTeam);
+      const basePrice = parseNumeric(state.settings?.basePrice);
 
       el.teamsListContainer.innerHTML = sortedTeams.map(team => {
         const boughtPlayers = [
@@ -775,72 +927,78 @@
           const bIsSpecial = b.isIconPlayer || b.isChitPlayer;
           if (aIsSpecial && !bIsSpecial) return -1;
           if (!aIsSpecial && bIsSpecial) return 1;
-          return (Number(b.soldPrice) || 0) - (Number(a.soldPrice) || 0);
+          return parseNumeric(b.soldPrice) - parseNumeric(a.soldPrice);
         });
 
         let ptsSpent = 0;
         for (const p of boughtPlayers) {
-          if (!p.isCaptain) ptsSpent += (Number(p.soldPrice) || 0);
+          if (!p.isCaptain) ptsSpent += parseNumeric(p.soldPrice);
         }
 
-        const topUpAmount = Number(team.topUp || 0);
+        const topUpAmount = parseNumeric(team.topUp);
         const initialPurse = (team.purse !== undefined && team.purse !== null && team.purse !== "")
-          ? Number(team.purse)
-          : Number(state.settings?.teamPurse || 0);
+          ? parseNumeric(team.purse)
+          : parseNumeric(state.settings?.teamPurse);
         const remainingPurse = Math.max(0, initialPurse + topUpAmount - ptsSpent);
         const slotsLeft = Math.max(0, playersPerTeam - boughtPlayers.length);
         const reserveAmount = Math.max(0, slotsLeft - 1) * basePrice;
         const maxBid = slotsLeft > 0 ? Math.max(0, remainingPurse - reserveAmount) : 0;
 
         const safeTeamName = escapeHtml(team.name || "Unnamed Team");
-        const teamFallback = placeholder(team.name?.[0] || "T");
-        const teamLogoSrc = escapeHtml(team.logoUrl || teamFallback);
+        const teamFallback = escapeHtml(placeholder(team.name?.[0] || "T"));
+        const teamLogoSrc = escapeHtml(team.logoUrl || placeholder(team.name?.[0] || "T"));
 
         const playersHtml = boughtPlayers.length > 0
           ? boughtPlayers.map((p, i) => {
               const safePlayerName = escapeHtml(p.name || "Player");
-              const safePlayerCity = escapeHtml(String(p.city || "").trim());
+              const safePlayerRegion = escapeHtml(getPlayerRegion(p));
+              const srNo = getPlayerSrNo(p.id);
+              const subMetaParts = [];
+              if (srNo !== null) subMetaParts.push(`SR #${srNo}`);
+              if (safePlayerRegion) subMetaParts.push(safePlayerRegion);
+              const subMeta = subMetaParts.join(" • ");
+
               return `
-                <li class="flex items-center justify-between py-1.5 border-b border-[var(--border-light)] last:border-0 gap-2">
+                <li class="flex items-center justify-between py-2 border-b border-[var(--border-light)] last:border-0 gap-2">
                   <div class="flex items-center min-w-0 pr-2">
-                    <span class="text-[var(--text-main)] font-black w-6 text-sm shrink-0">${i + 1}.</span>
+                    <span class="text-[var(--text-muted)] font-black w-6 text-xs shrink-0 tabular-nums">${i + 1}.</span>
                     <div class="min-w-0">
                       <span class="block text-[var(--text-main)] font-bold text-sm tracking-wide uppercase truncate" title="${safePlayerName}">
                         ${p.isCaptain ? '👑 ' : ''}${p.isIconPlayer ? '⭐ ' : ''}${p.isChitPlayer ? '🎟️ ' : ''}${safePlayerName}
                       </span>
-                      ${safePlayerCity ? `<span class="block text-[var(--text-faint)] text-[10px] font-semibold uppercase tracking-wider truncate" title="${safePlayerCity}">${safePlayerCity}</span>` : ''}
+                      ${subMeta ? `<span class="block text-[var(--text-faint)] text-[10px] font-semibold uppercase tracking-wider truncate" title="${subMeta}">${subMeta}</span>` : ''}
                     </div>
                   </div>
-                  <span class="font-extrabold text-xs shrink-0 ${p.isCaptain ? 'text-[#60a5fa]' : 'text-[var(--accent-gold)]'}">${formatPrice(p.soldPrice, p.isCaptain)}</span>
+                  <span class="font-extrabold text-xs shrink-0 tabular-nums ${p.isCaptain ? 'text-[#60a5fa]' : 'text-[var(--accent-gold)]'}">${formatPrice(p.soldPrice, p.isCaptain)}</span>
                 </li>
               `;
             }).join('')
-          : `<li class="text-[var(--text-faint)] text-sm font-bold italic py-2 text-center">No players acquired</li>`;
+          : `<li class="text-[var(--text-faint)] text-sm font-bold italic py-3 text-center">No players acquired</li>`;
 
         return `
-          <div class="flex flex-col items-center gap-3">
+          <div class="flex flex-col items-center gap-3 bg-[rgba(20,20,24,0.85)] border border-[var(--border-light)] rounded-2xl p-4">
             <!-- Team Logo -->
-            <div class="w-24 h-24 rounded-full bg-[var(--bg)] border-2 border-[var(--border)] p-2 flex items-center justify-center overflow-hidden shrink-0 shadow-lg">
+            <div class="w-20 h-20 rounded-full bg-[var(--bg)] border-2 border-[var(--border)] p-2 flex items-center justify-center overflow-hidden shrink-0 shadow-lg">
               <img src="${teamLogoSrc}" alt="${safeTeamName}" loading="lazy" decoding="async" class="w-full h-full object-contain" onerror="this.onerror=null;this.src='${teamFallback}'">
             </div>
             
             <!-- Team Info, Purse & Max Bid -->
-            <div class="text-center w-full px-2">
-              <h3 class="text-lg font-black text-[var(--text-main)] uppercase tracking-wider truncate mb-2" title="${safeTeamName}">${safeTeamName}</h3>
+            <div class="text-center w-full">
+              <h3 class="text-base font-black text-[var(--text-main)] uppercase tracking-wider truncate mb-2.5" title="${safeTeamName}">${safeTeamName}</h3>
               <div class="grid grid-cols-2 gap-2 w-full">
-                <div class="bg-[var(--surface-hover)] border border-[var(--border)] rounded-lg px-2 py-1.5 flex flex-col items-center justify-center">
-                  <span class="text-[var(--accent-green)] font-black text-base leading-tight drop-shadow-sm">${Number(remainingPurse || 0).toLocaleString("en-IN")}</span>
-                  <span class="text-[10px] font-bold text-[var(--text-muted)] uppercase tracking-wider mt-0.5">PTS LEFT</span>
+                <div class="bg-[var(--surface-elevated)] border border-[var(--border)] rounded-xl px-2 py-2 flex flex-col items-center justify-center">
+                  <span class="text-[var(--accent-green)] font-black text-base leading-tight tabular-nums">${formatNumber(remainingPurse)}</span>
+                  <span class="text-[10px] font-bold text-[var(--text-muted)] uppercase tracking-wider mt-0.5">PURSE LEFT</span>
                 </div>
-                <div class="bg-[var(--surface-hover)] border border-[var(--border)] rounded-lg px-2 py-1.5 flex flex-col items-center justify-center">
-                  <span class="text-[var(--accent-gold)] font-black text-base leading-tight drop-shadow-sm">${Number(maxBid || 0).toLocaleString("en-IN")}</span>
+                <div class="bg-[var(--surface-elevated)] border border-[var(--border)] rounded-xl px-2 py-2 flex flex-col items-center justify-center">
+                  <span class="text-[var(--accent-gold)] font-black text-base leading-tight tabular-nums">${formatNumber(maxBid)}</span>
                   <span class="text-[10px] font-bold text-[var(--text-muted)] uppercase tracking-wider mt-0.5">MAX BID</span>
                 </div>
               </div>
             </div>
             
             <!-- Players List Box -->
-            <div class="w-full mt-2 bg-[var(--surface)] rounded-xl p-4 flex-1 border border-[var(--border-light)] overflow-y-auto max-h-[400px] custom-scrollbar shadow-[0_2px_10px_rgba(0,0,0,0.1)]">
+            <div class="w-full mt-1 bg-[rgba(9,9,11,0.85)] rounded-xl p-3.5 flex-1 border border-[var(--border-light)] overflow-y-auto max-h-[380px] custom-scrollbar">
               <ul class="w-full text-left">
                 ${playersHtml}
               </ul>
@@ -919,7 +1077,7 @@
       setText(el.headerTournament, (s.tournamentName || "Live Auction Database") + (s.spplMode ? " 👑" : ""));
       setText(el.sTeams, s.numTeams || state.teams.length || 0);
       setText(el.sPlayers, s.numPlayers || state.players.length || 0);
-      setText(el.sPurse, money(s.teamPurse));
+      setText(el.sPurse, formatNumber(s.teamPurse));
       setText(el.sRound, s.currentRound || 1);
       setText(el.sSold, soldCount);
       setText(el.sUnsold, unsoldCount);
@@ -929,42 +1087,48 @@
 
       if (s.auctionEnded || s.status === "Ended") {
         setText(el.liveBadge, "● ENDED");
-        el.liveBadge.className = "px-6 py-2.5 rounded-full font-black text-xl tracking-widest text-[var(--accent-red)] bg-[rgba(248,113,113,0.15)] border border-[rgba(248,113,113,0.3)]";
+        el.liveBadge.className = "px-5 py-2 rounded-full font-black text-xs xl:text-base tracking-widest text-[var(--accent-red)] bg-[rgba(248,113,113,0.15)] border border-[rgba(248,113,113,0.3)]";
       } else if (s.status === "Live" || s.livePlayerId) {
         setText(el.liveBadge, "● LIVE");
-        el.liveBadge.className = "px-6 py-2.5 rounded-full font-black text-xl tracking-widest text-[var(--accent-green)] bg-[var(--accent-green-glow)] border border-[rgba(52,211,153,0.3)] shadow-[0_0_15px_rgba(52,211,153,0.2)] animate-pulse";
+        el.liveBadge.className = "px-5 py-2 rounded-full font-black text-xs xl:text-base tracking-widest text-[var(--accent-green)] bg-[var(--accent-green-glow)] border border-[rgba(52,211,153,0.3)] shadow-[0_0_15px_rgba(52,211,153,0.2)] animate-pulse";
       } else {
         setText(el.liveBadge, "● UPCOMING");
-        el.liveBadge.className = "px-6 py-2.5 rounded-full font-black text-xl tracking-widest text-[var(--accent-blue)] bg-[rgba(96,165,250,0.15)] border border-[rgba(96,165,250,0.3)]";
+        el.liveBadge.className = "px-5 py-2 rounded-full font-black text-xs xl:text-base tracking-widest text-[var(--accent-blue)] bg-[rgba(96,165,250,0.15)] border border-[rgba(96,165,250,0.3)]";
       }
 
+      const srNo = player ? getPlayerSrNo(player.id) : null;
+      const categoryVal = player ? getPlayerCategory(player) : "";
+      const regionVal = player ? getPlayerRegion(player) : "";
+
       const playerKey = player
-        ? `${player.id}|${player.name}|${player.role || ""}|${player.age ?? ""}|${player.city || ""}|${player.batting || ""}|${player.bowling || ""}|${player.imageUrl || ""}|${player.isCaptain ? 1 : 0}|${player.isIconPlayer ? 1 : 0}|${player.isChitPlayer ? 1 : 0}|${player.basePrice || s.basePrice || ""}|${player.auctionRound || s.currentRound || 1}|${player.reauctionCount || 0}`
+        ? `${player.id}|${srNo ?? ""}|${player.name}|${categoryVal}|${player.age ?? ""}|${regionVal}|${player.batting || ""}|${player.bowling || ""}|${player.imageUrl || ""}|${player.isCaptain ? 1 : 0}|${player.isIconPlayer ? 1 : 0}|${player.isChitPlayer ? 1 : 0}|${player.basePrice || s.basePrice || ""}|${player.auctionRound || s.currentRound || 1}|${player.reauctionCount || 0}`
         : `EMPTY|${s.currentRound || 1}`;
 
       if (state.lastRenderedPlayerKey === playerKey) return;
       state.lastRenderedPlayerKey = playerKey;
 
       if (!player) {
-        el.photoGlowBg.className = "absolute w-[600px] h-[600px] bg-[var(--accent-gold-glow)] rounded-full blur-[100px] pointer-events-none transition-colors duration-500";
-        el.photoFrame.className = "relative w-[55vh] h-[55vh] max-w-[600px] max-h-[600px] rounded-full p-2 bg-gradient-to-br from-[var(--accent-gold)] to-[var(--surface)] photo-glow z-10 transition-all duration-300";
+        el.photoGlowBg.className = "player-photo-glow absolute bg-[var(--accent-gold-glow)] rounded-full blur-[100px] pointer-events-none transition-colors duration-500";
+        el.photoFrame.className = "player-photo-frame relative rounded-full p-2 bg-gradient-to-br from-[var(--accent-gold)] to-[var(--surface)] photo-glow z-10 transition-all duration-300";
         
         updatePlayerPhoto("", "Awaiting Player");
         el.playerName.innerHTML = `NO PLAYER <br> <span class="text-[var(--text-faint)]">LOADED</span>`;
-        el.playerRoleWrap.classList.add("hidden");
-        el.playerRoleWrap.classList.remove("flex");
+        el.playerSrNo.textContent = "";
+        el.playerSrNoWrap.classList.remove("show", "is-captain");
+        el.playerCategoryWrap.classList.add("hidden");
+        el.playerCategoryWrap.classList.remove("flex");
         el.playerAgeWrap.classList.add("hidden");
         el.playerAgeWrap.classList.remove("flex");
-        el.playerCity.textContent = "N/A";
+        el.playerRegion.textContent = "N/A";
         el.playerBatting.textContent = "N/A";
         el.playerBowling.textContent = "N/A";
         
-        el.playerRoundWrap.className = "flex items-center gap-3 px-6 py-3 rounded-2xl glass-panel bg-[rgba(96,165,250,0.1)] border-[rgba(96,165,250,0.3)] transition-colors duration-300";
+        el.playerRoundWrap.className = "inline-flex items-center gap-2 px-5 py-2 rounded-full glass-panel pill-blue transition-colors duration-300";
         el.playerRound.textContent = `Round ${s.currentRound || 1}`;
-        el.playerRound.className = "text-xl font-black text-[var(--accent-blue)]";
+        el.playerRound.className = "text-sm xl:text-base font-black text-[var(--accent-blue)] uppercase tracking-wider";
         
         el.playerStatus.textContent = "Waiting For Next Player";
-        el.playerStatus.className = "inline-flex px-8 py-3 rounded-full text-[var(--text-muted)] bg-[var(--surface)] border-2 border-[var(--border)] text-2xl font-black tracking-widest uppercase mb-4 transition-colors duration-300";
+        el.playerStatus.className = "inline-flex items-center px-5 py-2 rounded-full text-[var(--text-muted)] bg-[var(--surface-elevated)] border-2 border-[var(--border)] text-sm xl:text-lg font-black tracking-[0.16em] uppercase transition-colors duration-300";
         
         el.playerBasePriceWrap.classList.add("hidden");
         return;
@@ -974,19 +1138,19 @@
       const startingBid = isCaptain ? (player.basePrice || 100) : (player.basePrice || s.basePrice || 100);
 
       if (isCaptain) {
-        el.photoGlowBg.className = "absolute w-[600px] h-[600px] bg-[rgba(96,165,250,0.3)] rounded-full blur-[100px] pointer-events-none transition-colors duration-500";
-        el.photoFrame.className = "relative w-[55vh] h-[55vh] max-w-[600px] max-h-[600px] rounded-full p-2 bg-gradient-to-br from-[var(--accent-blue)] to-[var(--surface)] photo-glow-captain z-10 transition-all duration-300";
+        el.photoGlowBg.className = "player-photo-glow absolute bg-[rgba(96,165,250,0.28)] rounded-full blur-[100px] pointer-events-none transition-colors duration-500";
+        el.photoFrame.className = "player-photo-frame relative rounded-full p-2 bg-gradient-to-br from-[var(--accent-blue)] to-[var(--surface)] photo-glow-captain z-10 transition-all duration-300";
         
-        el.playerRoundWrap.className = "flex items-center gap-3 px-6 py-3 rounded-2xl glass-panel bg-[rgba(96,165,250,0.15)] border-[rgba(96,165,250,0.4)] transition-colors duration-300 shadow-[0_0_15px_rgba(96,165,250,0.2)]";
+        el.playerRoundWrap.className = "inline-flex items-center gap-2 px-5 py-2 rounded-full glass-panel pill-blue-captain transition-colors duration-300";
         el.playerRound.textContent = "👑 SPPL CAPTAIN DRAFT";
-        el.playerRound.className = "text-xl font-black text-[var(--accent-blue)]";
+        el.playerRound.className = "text-sm xl:text-base font-black text-[var(--accent-blue)] uppercase tracking-wider";
       } else {
-        el.photoGlowBg.className = "absolute w-[600px] h-[600px] bg-[var(--accent-gold-glow)] rounded-full blur-[100px] pointer-events-none transition-colors duration-500";
-        el.photoFrame.className = "relative w-[55vh] h-[55vh] max-w-[600px] max-h-[600px] rounded-full p-2 bg-gradient-to-br from-[var(--accent-gold)] to-[var(--surface)] photo-glow z-10 transition-all duration-300";
+        el.photoGlowBg.className = "player-photo-glow absolute bg-[var(--accent-gold-glow)] rounded-full blur-[100px] pointer-events-none transition-colors duration-500";
+        el.photoFrame.className = "player-photo-frame relative rounded-full p-2 bg-gradient-to-br from-[var(--accent-gold)] to-[var(--surface)] photo-glow z-10 transition-all duration-300";
 
-        el.playerRoundWrap.className = "flex items-center gap-3 px-6 py-3 rounded-2xl glass-panel transition-colors duration-300";
+        el.playerRoundWrap.className = "inline-flex items-center gap-2 px-5 py-2 rounded-full glass-panel transition-colors duration-300";
         el.playerRound.textContent = `Round ${player.auctionRound || s.currentRound || 1}`;
-        el.playerRound.className = "text-xl font-black text-gray-400 uppercase";
+        el.playerRound.className = "text-sm xl:text-base font-black text-[var(--text-muted)] uppercase tracking-wider";
       }
 
       updatePlayerPhoto(player.imageUrl, player.name?.[0] || "?");
@@ -997,15 +1161,23 @@
       
       el.playerName.innerHTML = `${captainMarkup}${iconMarkup}${chitMarkup}${escapeHtml(player.name || "Player")}`;
 
-      const role = String(player.role || "").trim();
-      if (role) {
-        el.playerRole.textContent = role;
-        el.playerRoleWrap.classList.remove("hidden");
-        el.playerRoleWrap.classList.add("flex");
+      if (srNo !== null) {
+        el.playerSrNo.textContent = `#${srNo}`;
+        el.playerSrNoWrap.classList.add("show");
+        el.playerSrNoWrap.classList.toggle("is-captain", isCaptain);
       } else {
-        el.playerRole.textContent = "";
-        el.playerRoleWrap.classList.add("hidden");
-        el.playerRoleWrap.classList.remove("flex");
+        el.playerSrNo.textContent = "";
+        el.playerSrNoWrap.classList.remove("show", "is-captain");
+      }
+
+      if (categoryVal) {
+        el.playerCategory.textContent = categoryVal;
+        el.playerCategoryWrap.classList.remove("hidden");
+        el.playerCategoryWrap.classList.add("flex");
+      } else {
+        el.playerCategory.textContent = "";
+        el.playerCategoryWrap.classList.add("hidden");
+        el.playerCategoryWrap.classList.remove("flex");
       }
 
       const age = String(player.age ?? "").trim();
@@ -1019,24 +1191,25 @@
         el.playerAgeWrap.classList.remove("flex");
       }
 
-      el.playerCity.textContent = String(player.city || "").trim() || "-";
+      el.playerRegion.textContent = regionVal || "-";
       el.playerBatting.textContent = player.batting || "-";
       el.playerBowling.textContent = player.bowling || "-";
 
       el.playerBasePriceWrap.classList.remove("hidden");
       el.playerBasePrice.textContent = `💰 BASE PRICE: ${formatPrice(startingBid, isCaptain)}`;
-      el.playerBasePrice.className = `text-xl font-black tracking-widest uppercase transition-colors duration-300 ${isCaptain ? 'text-[var(--accent-blue)]' : 'text-[var(--accent-gold)]'}`;
+      el.playerBasePrice.className = `text-sm xl:text-xl font-black tracking-[0.14em] uppercase tabular-nums transition-colors duration-300 ${isCaptain ? 'text-[var(--accent-blue)]' : 'text-[var(--accent-gold)]'}`;
+      el.playerBasePriceBox.className = `inline-flex items-center gap-2.5 px-5 py-2 rounded-2xl border transition-colors duration-300 ${isCaptain ? 'bg-[rgba(96,165,250,0.1)] border-[rgba(96,165,250,0.3)]' : 'bg-[rgba(251,191,36,0.08)] border-[rgba(251,191,36,0.28)]'}`;
 
       const isReauction = Number(player.reauctionCount || 0) > 0;
       if (isCaptain) {
         el.playerStatus.textContent = "👑 CAPTAIN AUCTION";
-        el.playerStatus.className = "inline-flex px-8 py-3 rounded-full text-[var(--accent-blue)] bg-[rgba(96,165,250,0.15)] border-2 border-[rgba(96,165,250,0.3)] text-2xl font-black tracking-widest uppercase shadow-[0_0_30px_rgba(96,165,250,0.2)] backdrop-blur-md animate-[pulseBlue_2s_infinite] mb-4 transition-colors duration-300";
+        el.playerStatus.className = "inline-flex items-center px-5 py-2 rounded-full text-[var(--accent-blue)] bg-[rgba(96,165,250,0.15)] border-2 border-[rgba(96,165,250,0.3)] text-sm xl:text-lg font-black tracking-[0.16em] uppercase shadow-[0_0_24px_rgba(96,165,250,0.2)] backdrop-blur-md animate-[pulseBlue_2s_infinite] transition-colors duration-300";
       } else if (isReauction) {
         el.playerStatus.textContent = "RE-AUCTION PLAYER";
-        el.playerStatus.className = "inline-flex px-8 py-3 rounded-full text-[var(--accent-red)] bg-[rgba(248,113,113,0.15)] border-2 border-[rgba(248,113,113,0.3)] text-2xl font-black tracking-widest uppercase shadow-[0_0_30px_rgba(248,113,113,0.15)] backdrop-blur-md mb-4 transition-colors duration-300";
+        el.playerStatus.className = "inline-flex items-center px-5 py-2 rounded-full text-[var(--accent-red)] bg-[rgba(248,113,113,0.15)] border-2 border-[rgba(248,113,113,0.3)] text-sm xl:text-lg font-black tracking-[0.16em] uppercase shadow-[0_0_24px_rgba(248,113,113,0.15)] backdrop-blur-md transition-colors duration-300";
       } else {
         el.playerStatus.textContent = "LIVE PLAYER";
-        el.playerStatus.className = "inline-flex px-8 py-3 rounded-full text-[var(--accent-gold)] bg-[var(--accent-gold-glow)] border-2 border-[rgba(251,191,36,0.3)] text-2xl font-black tracking-widest uppercase shadow-[0_0_30px_rgba(251,191,36,0.15)] backdrop-blur-md mb-4 transition-colors duration-300";
+        el.playerStatus.className = "inline-flex items-center px-5 py-2 rounded-full text-[var(--accent-gold)] bg-[var(--accent-gold-glow)] border-2 border-[rgba(251,191,36,0.3)] text-sm xl:text-lg font-black tracking-[0.16em] uppercase shadow-[0_0_24px_rgba(251,191,36,0.15)] backdrop-blur-md transition-colors duration-300";
       }
     }
 
@@ -1062,25 +1235,25 @@
       confetti.innerHTML = confettiHtml;
 
       el.soldBadge.textContent = player.isCaptain ? "👑 CAPTAIN SOLD!" : "SOLD!";
-      el.soldBadge.className = `inline-flex px-10 py-3 rounded-full border-2 text-3xl font-black tracking-[0.2em] mb-8 transition-colors duration-500 ${player.isCaptain ? 'text-[#60a5fa] bg-[#60a5fa]/20 border-[#60a5fa]/30 shadow-[0_0_30px_rgba(96,165,250,0.2)]' : 'text-[var(--accent-green)] bg-[var(--accent-green-glow)] border-[rgba(52,211,153,0.3)] shadow-[0_0_30px_rgba(52,211,153,0.2)]'}`;
+      el.soldBadge.className = `inline-flex px-9 py-2.5 rounded-full border-2 text-2xl sm:text-3xl font-black tracking-[0.2em] mb-6 transition-colors duration-500 ${player.isCaptain ? 'text-[#60a5fa] bg-[rgba(96,165,250,0.2)] border-[rgba(96,165,250,0.35)] shadow-[0_0_30px_rgba(96,165,250,0.2)]' : 'text-[var(--accent-green)] bg-[var(--accent-green-glow)] border-[rgba(52,211,153,0.3)] shadow-[0_0_30px_rgba(52,211,153,0.2)]'}`;
       
-      el.soldGlow.className = `absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full blur-[120px] pointer-events-none transition-colors duration-500 ${player.isCaptain ? 'bg-[#60a5fa]/25' : 'bg-[var(--accent-green-glow)]'}`;
+      el.soldGlow.className = `absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[550px] rounded-full blur-[120px] pointer-events-none transition-colors duration-500 ${player.isCaptain ? 'bg-[rgba(96,165,250,0.25)]' : 'bg-[var(--accent-green-glow)]'}`;
       
-      el.soldDivider.className = `w-32 h-1.5 mx-auto mb-8 rounded-full transition-colors duration-500 ${player.isCaptain ? 'bg-[#60a5fa]' : 'bg-[var(--accent-green)]'}`;
+      el.soldDivider.className = `w-28 h-1.5 mx-auto mb-6 rounded-full transition-colors duration-500 ${player.isCaptain ? 'bg-[#60a5fa]' : 'bg-[var(--accent-green)]'}`;
 
       el.oName.textContent = (player.isCaptain ? '👑 ' : '') + (player.isIconPlayer ? '⭐ ' : '') + (player.isChitPlayer ? '🎟️ ' : '') + (player.name || "Player");
 
       const soldMeta = buildPlayerMetaText(player);
       if (soldMeta) {
-        el.oCity.textContent = soldMeta;
-        el.oCity.classList.remove("hidden");
+        el.oRegion.textContent = soldMeta;
+        el.oRegion.classList.remove("hidden");
       } else {
-        el.oCity.textContent = "";
-        el.oCity.classList.add("hidden");
+        el.oRegion.textContent = "";
+        el.oRegion.classList.add("hidden");
       }
       
       el.oTeam.textContent = player.soldToTeamName || "Unknown Team";
-      el.oPrice.className = `text-[6.5rem] mt-3 leading-none drop-shadow-xl font-black transition-colors duration-500 ${player.isCaptain ? 'text-[#60a5fa]' : 'text-[var(--accent-gold)]'}`;
+      el.oPrice.className = `text-6xl sm:text-[5.5rem] mt-2 leading-none drop-shadow-xl font-black tabular-nums transition-colors duration-500 ${player.isCaptain ? 'text-[#60a5fa]' : 'text-[var(--accent-gold)]'}`;
       el.oPrice.textContent = formatPrice(player.soldPrice, player.isCaptain);
       
       overlay.querySelector('.overlay-card-pop').prepend(confetti);
@@ -1105,11 +1278,11 @@
 
       const unsoldMeta = buildPlayerMetaText(player);
       if (unsoldMeta) {
-        el.uCity.textContent = unsoldMeta;
-        el.uCity.classList.remove("hidden");
+        el.uRegion.textContent = unsoldMeta;
+        el.uRegion.classList.remove("hidden");
       } else {
-        el.uCity.textContent = "";
-        el.uCity.classList.add("hidden");
+        el.uRegion.textContent = "";
+        el.uRegion.classList.add("hidden");
       }
 
       el.unsoldOverlay.classList.add("show");
@@ -1157,7 +1330,6 @@
         state.prevStatusMap.set(id, newStatus);
       }
 
-      // Trigger unsold ticker/overlay only for single live-block unsold events (skip bulk end-of-auction cleanup)
       if (newlyUnsold.length === 1) {
         const player = newlyUnsold[0];
         const capTag = player.isCaptain ? '👑 ' : '';
@@ -1201,6 +1373,10 @@
             nextMap.set(d.id, p);
           }
 
+          state.players = players;
+          state.playerMap = nextMap;
+          state.playerSrNoMap = computeAlphabeticalSrNoMap(players);
+
           if (state.isFirstPlayersLoad) {
             for (const p of players) {
               state.prevStatusMap.set(p.id, p.status || "Pending");
@@ -1210,8 +1386,6 @@
             detectChanges(snap.docChanges());
           }
 
-          state.players = players;
-          state.playerMap = nextMap;
           scheduleRender(true);
           preloadUpcomingPhotos();
         },
@@ -1220,14 +1394,15 @@
     }
 
     window.enterConnectScreen = () => {
-      if (el.splashScreen) {
-        el.splashScreen.style.opacity = "0";
-        setTimeout(() => {
-          el.splashScreen.remove();
-          el.streamKeyView.style.display = "flex";
-          el.streamKeyInput.focus();
-        }, 700);
-      }
+      if (isEnteringConnect || !el.splashScreen) return;
+      isEnteringConnect = true;
+      el.splashScreen.style.pointerEvents = "none";
+      el.splashScreen.style.opacity = "0";
+      setTimeout(() => {
+        el.splashScreen?.remove();
+        el.streamKeyView.style.display = "flex";
+        el.streamKeyInput.focus();
+      }, 700);
     };
 
     // Auto-connect if launched with ?key=... or ?streamKey=...
